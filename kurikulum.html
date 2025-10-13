@@ -3,738 +3,698 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kurikulum dan Program Pendidikan Pondok Pesantren Tahfizhul Qur'an Al Ittiba' untuk jenjang Ibtidaiyah, Tsanawiyah, dan Aliyah.">
-    <meta name="keywords" content="kurikulum pesantren, daftar mapel, modul pendidikan, tahfizh, diniyah, ilmu syariah, pendidikan umum, Ibtidaiyah, Tsanawiyah, Aliyah">
-    <meta name="author" content="Pondok Pesantren Tahfizhul Qur'an Al Ittiba'">
-  <link rel="icon" type="image/x-icon" href="img/favicon.png">
-    <meta name="og:image" content="img/logo.jpg">
-    <title>Kurikulum - Pondok Pesantren Tahfizhul Qur'an Al Ittiba'</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <!-- Bootstrap Icons CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- Google Fonts - Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Kurikulum - Tingkatan dan Kitab Pondok Pesantren Al-Ittiba'</title>
+    
+    <!-- === META TAGS SEO FRIENDLY BARU DAN LENGKAP === -->
+    
+    <!-- 1. Deskripsi & Kata Kunci Standar -->
+    <meta name="description" content="Pelajari Kurikulum 3 Jenjang (Ibtidaiyah, Tsanawiyah, Aliyah) Ponpes Al-Ittiba'. Mencakup Tahfizh Al-Qur'an, Ilmu Syar'i (Aqidah, Fikih), dan Bahasa Arab Mahir.">
+    <meta name="keywords" content="kurikulum pesantren, ponpes al-ittiba, jenjang ibtidaiyah, jenjang tsanawiyah, jenjang aliyah, ilmu syari, belajar bahasa arab, tahfizh alquran">
+    <meta name="author" content="Ponpes Al-Ittiba'">
+    <meta name="robots" content="index, follow">
+
+    <!-- 2. Canonical Tag (PENTING: Ganti URL dengan yang sebenarnya) -->
+    <link rel="canonical" href="https://alittiba-sumpiuh.pages.dev/kurikulum.html">
+    
+    <!-- 3. Open Graph (Untuk Media Sosial Sharing seperti FB, WhatsApp) -->
+    <meta property="og:title" content="Kurikulum Resmi Ponpes Al-Ittiba': Tiga Jenjang Mencetak Ulama">
+    <meta property="og:description" content="Studi mendalam dalam Aqidah, Fikih, dan Bahasa Arab. Lihat daftar lengkap kitab dan mata pelajaran di setiap tingkatan.">
+    <meta property="og:type" content="website">
+    <!-- Ganti URL ini dengan URL halaman kurikulum yang sebenarnya -->
+    <meta property="og:url" content="https://alittiba-sumpiuh.pages.dev/kurikulum.html"> 
+    <!-- Ganti dengan URL gambar logo/banner terbaik Anda -->
+    <meta property="og:image" content="img/cover.jpg">
+    <meta property="og:image:alt" content="Ilustrasi kitab dan Al-Qur'an di Pondok Pesantren Al-Ittiba'">
+
+    <!-- 4. Twitter Card (Untuk Twitter) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kurikulum Resmi Ponpes Al-Ittiba': Tiga Jenjang Mencetak Ulama">
+    <meta name="twitter:description" content="Studi mendalam dalam Aqidah, Fikih, dan Bahasa Arab. Lihat daftar lengkap kitab dan mata pelajaran di setiap tingkatan.">
+    <!-- Ganti dengan URL gambar logo/banner terbaik Anda -->
+    <meta name="twitter:image" content="img/cover.jpg">
+    
+    <!-- Memuat Tailwind CSS melalui CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    
     <style>
+        /* Definisi Warna Tema Kustom (Hijau Kalem) */
+        :root {
+            --warna-utama: #6AA84F; /* Hijau yang lembut dan teduh */
+        }
+        .bg-warna-utama { 
+            background-color: var(--warna-utama);
+        }
+        .text-warna-utama { 
+            color: var(--warna-utama);
+        }
+        .border-warna-utama { 
+            border-color: var(--warna-utama);
+        }
+        
+        /* Menggunakan Font Inter (Tailwind default) */
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f8f9fa;
-            color: #343a40;
         }
-        .navbar {
-            background-color: #007bff !important; /* Primary blue */
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        .navbar-brand, .nav-link {
-            color: #fff !important;
-            font-weight: 500;
-        }
-        .nav-link:hover {
-            color: #e2e6ea !important;
-        }
-        .navbar-toggler {
-            /* Mengatur warna border dan latar belakang tombol burger */
-            border-color: #f8f9fa !important;
-        }
-        .navbar-toggler-icon {
-            /* Mengubah warna ikon burger menjadi putih agar kontras dengan warna navbar biru */
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-        }
-        .hero-kurikulum-section {
-            background: linear-gradient(rgba(0, 123, 255, 0.7), rgba(0, 123, 255, 0.9)), url('img/al-quran-7741928_640.jpg') no-repeat center center;
-            background-size: cover;
-            color: #fff;
-            padding: 200px 0;
-            text-align: center;
-            border-bottom-left-radius: 50px;
-            border-bottom-right-radius: 50px;
-            animation: fadeIn 1.5s ease-out;
-            height:25%
-        }
-        .hero-kurikulum-section h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            animation: slideInUp 1s ease-out;
-        }
-        .hero-kurikulum-section p {
-            font-size: 1.25rem;
-            animation: fadeIn 2s ease-out;
-        }
-        .section-padding {
-            padding: 80px 0;
-        }
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 600;
-            color: #007bff;
-            margin-bottom: 50px;
-            text-align: center;
-            position: relative;
-        }
-        .section-title::after {
-            content: '';
-            width: 80px;
-            height: 4px;
-            background-color: #007bff;
-            position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 2px;
-        }
-        .card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        /* Gaya untuk Konten Accordion (Default tersembunyi) */
+        .accordion-content {
+            max-height: 0;
             overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
         }
-        .card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        }
-        .card-header {
-            background: linear-gradient(to right, #007bff, #0056b3);
-            color: #fff;
-            font-weight: 600;
-            border-top-left-radius: 15px;
-            border-top-right-radius: 15px;
-            padding: 15px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-        .card-body ul {
-            list-style: none;
-            padding-left: 0;
-            margin-bottom: 0; /* Remove default margin */
-        }
-        .card-body ul li {
-            padding: 8px 0;
-            border-bottom: 1px dashed #e9ecef;
-        }
-        .card-body ul li:last-child {
-            border-bottom: none;
-        }
-        .icon-large {
-            font-size: 3rem;
-            color: #fff;
-            margin-bottom: 10px;
-        }
-        .list-item-icon {
-            font-size: 1.2rem;
-            margin-right: 10px;
-            color: #007bff;
-        }
-        .program-category-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: #007bff;
-            margin-top: 20px;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-        .program-category-list li {
-            display: flex;
-            align-items: flex-start;
-            padding: 5px 0;
-            font-size: 0.95rem;
-        }
-        .program-category-list li .bi {
-            flex-shrink: 0;
-            margin-top: 3px;
-            margin-right: 8px;
-            color: #28a745; /* Green checkmark */
-        }
-        footer {
-            background-color: #343a40;
-            color: #fff;
-            padding: 40px 0;
-            text-align: center;
-            border-top-left-radius: 50px;
-            border-top-right-radius: 50px;
-        }
-        footer p {
-            margin-bottom: 0;
-        }
-        footer a {
-			color:white;
-			text-decoration:none
-		}
-        footer a:hover {
-			color:white;
-			text-decoration:underline;
-		}
-
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes slideInUp {
-            from { transform: translateY(50px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .animate-on-scroll {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-        .animate-on-scroll.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Styles for Tabs and Tables */
-        .nav-pills .nav-link {
-            background-color: #e9ecef;
-            color: #007bff;
-            font-weight: 600;
-            margin: 5px; /* Added margin here for spacing around buttons */
-            border-radius: 10px;
-            transition: all 0.3s ease;
-        }
-        .nav-pills .nav-link.active {
-            background-color: #007bff;
-            color: #fff;
-            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
-        }
-        .nav-pills .nav-link:hover:not(.active) {
-            background-color: #d1e7dd; /* Light green on hover */
-            color: #0056b3;
-        }
-        .tab-content {
-            background-color: #fff;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            margin-top: 30px;
-            animation: fadeIn 0.8s ease-out;
-        }
-        .table-responsive {
-            margin-top: 20px;
-        }
-        .table {
-            --bs-table-bg: #fff;
-            --bs-table-striped-bg: #f2f7fc; /* Lighter blue stripe */
-            --bs-table-striped-color: #343a40;
-            --bs-table-hover-bg: #e6f0fa; /* Even lighter blue on hover */
-            border-radius: 10px;
-            overflow: hidden; /* For rounded corners on table */
-        }
-        .table thead {
-            background-color: #007bff;
-            color: #fff;
-        }
-        .table th, .table td {
-            vertical-align: middle;
-            padding: 12px;
-        }
-        .table tbody tr:last-child td {
-            border-bottom: none;
-        }
-        .table-bordered th, .table-bordered td {
-            border-color: #dee2e6;
-        }
-        .table-category-header {
-            background-color: #e0f7fa; /* Light cyan for category headers */
-            font-weight: 600;
-            color: #007bff;
-            text-align: center;
+        .accordion-content.open {
+            max-height: 2500px; /* Nilai diperbesar untuk menampung konten yang lebih panjang */
         }
     </style>
 </head>
-<body>
+<body class="font-sans text-gray-800 bg-gray-50">
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">Ponpes Al Ittiba' Sumpiuh</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html#beranda">Beranda</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html#tentang">Tentang Kami</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html#jenjang">Jenjang Pendidikan</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="kurikulum.html">Kurikulum</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html#kontak">Kontak</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="gallery.html">Gallery</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="psb.html">PSB</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="donate.html">Donasi</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section for Kurikulum -->
-    <section class="hero-kurikulum-section d-flex align-items-center">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-10 mx-auto">
-                    <h1>Kurikulum & Modul Pendidikan</h1>
-                    <p class="lead">Mempelajari Al-Qur'an dan Ilmu Syariah, didukung Pendidikan Umum dan Keterampilan Hidup.</p>
+    <!-- Header & Navigation (Minimalis) -->
+    <header class="shadow-lg sticky top-0 bg-white z-50 rounded-b-lg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex justify-start">
+                    <a href="index.html" class="text-2xl font-extrabold text-warna-utama tracking-wider hover:opacity-80 transition duration-150 flex items-center">
+                        <i class="bi bi-arrow-left-circle-fill mr-3"></i> Beranda
+                    </a>
                 </div>
             </div>
+        </div>
+    </header>
+
+    <!-- 1. Hero Kurikulum (Judul Utama) -->
+    <section id="hero-kurikulum" class="bg-warna-utama py-20 sm:py-24 rounded-b-xl shadow-inner mb-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+                Kurikulum Pendidikan Santri
+            </h1>
+            <p class="mt-4 max-w-3xl mx-auto text-xl text-green-100">
+                Mencetak generasi yang beraqidah lurus, berakhlak mulia, dan menguasai ilmu syar'i melalui tiga tingkatan utama.
+            </p>
         </div>
     </section>
 
-    <!-- Kurikulum Details Section with Tabs -->
-    <section id="kurikulum-details" class="section-padding bg-light">
-        <div class="container">
-            <h2 class="section-title animate-on-scroll">Kurikulum Per Jenjang</h2>
-
-            <!-- Nav Tabs -->
-            <ul class="nav nav-pills mb-3 justify-content-center animate-on-scroll" id="pills-tab" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="pills-ibtidaiyah-tab" data-bs-toggle="pill" data-bs-target="#pills-ibtidaiyah" type="button" role="tab" aria-controls="pills-ibtidaiyah" aria-selected="true">Marhalah Ibtidaiyah</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="pills-tsanawiyah-tab" data-bs-toggle="pill" data-bs-target="#pills-tsanawiyah" type="button" role="tab" aria-controls="pills-tsanawiyah" aria-selected="false">Marhalah Tsanawiyah</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="pills-aliyah-tab" data-bs-toggle="pill" data-bs-target="#pills-aliyah" type="button" role="tab" aria-controls="pills-aliyah" aria-selected="false">Marhalah Aliyah</button>
-                </li>
-            </ul>
-
-            <!-- Tab Content -->
-            <div class="tab-content animate-on-scroll" id="pills-tabContent">
-                <!-- Ibtidaiyah Tab Pane -->
-                <div class="tab-pane fade show active" id="pills-ibtidaiyah" role="tabpanel" aria-labelledby="pills-ibtidaiyah-tab">
-                    <h4 class="text-center text-primary mb-4">Kurikulum Marhalah Ibtidaiyah (Setingkat SD/MI)</h4>
-                    <div class="table-responsive">
-                        <table class="table table-striped table-hover table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="width: 5%;">No.</th>
-                                    <th style="width: 30%;">Mata Pelajaran / Modul</th>
-                                    <th style="width: 65%;">Deskripsi / Materi Pokok</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr><td colspan="3" class="table-category-header">Tahfizh Al-Qur'an</td></tr>
-                                <tr>
-                                    <td>1</td>
-                                    <td>Tahfizh Al-Qur'an</td>
-                                    <td>Target Hafalan: Juz 25 - 30 (bertahap). Metode: Talaqqi, Setoran, dan Murajaah.</td>
-                                </tr>
-                                <tr><td colspan="3" class="table-category-header">Diniyah & Ilmu Syari'ah</td></tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td>Aqidah</td>
-                                    <td>Materi dasar tentang keimanan dan rukun iman. Diambil dari kurikulum Saudi Arabia.</td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td>Fikih Ibadah</td>
-                                    <td>Pembelajaran Thaharah (bersuci) dan tata cara Shalat. Diambil dari kurikulum Saudi Arabia.</td>
-                                </tr>
-                                <tr>
-                                    <td>4</td>
-                                    <td>Akhlak</td>
-                                    <td>Pendidikan akhlak mulia sesuai ajaran Islam. Diambil dari kurikulum Saudi Arabia.</td>
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td>Hadits</td>
-                                    <td>Hafalan hadits-hadits pendek. Diambil dari Arba'in An Nawawi.</td>
-                                </tr>
-                                <tr>
-                                    <td>6</td>
-                                    <td>Doa Harian</td>
-                                    <td>Hafalan doa sehari-hari. Diambil dari Hisnul Muslim.</td>
-                                </tr>
-                                <tr>
-                                    <td>7</td>
-                                    <td>Siroh</td>
-                                    <td>Mengenal teladan mulia dari Nabi Muhammad shalallahu'alaihi wa sallam, khulafaur rasyidin, daulah islamiyah dan para imam ahlul hadits. Diambil dari kurikulum Saudi Arabia.</td>
-                                </tr>
-                                <tr><td colspan="3" class="table-category-header">Ilmu Bahasa</td></tr>
-                                <tr>
-                                    <td>8</td>
-                                    <td>Pengenalan Bahasa Arab</td>
-                                    <td>Pengenalan Mufradat (kosakata) dasar Bahasa Arab hingga percakapan sehari-hari. Menggunakan kitab Arobyah Lin Nasyiin.</td>
-                                </tr>
-                                <tr>
-                                    <td>9</td>
-                                    <td>Shorof</td>
-                                    <td>Pengenalan dasar-dasar penyusunan kata dalam bahasa Arab. Menggunakan modul susunan pondok.</td>
-                                </tr>
-                                <tr>
-                                    <td>10</td>
-                                    <td>Nahwu</td>
-                                    <td>Pengenalan dasar-dasar perubahan kata dalam bahasa Arab. Menggunakan kitab Nahwu Wadhih.</td>
-                                </tr>
-                                <tr>
-                                    <td>11</td>
-                                    <td>Tajwid</td>
-                                    <td>Pengenalan hukum tajwid dalam membaca Al Qur'an. Menggunkanan kitab Aisar Lish Shighar.</td>
-                                </tr>
-                                <tr>
-                                    <td>12</td>
-                                    <td>Tahaji</td>
-                                    <td>Mempelajari cara menulis dan membaca huruf hijaiyah. Menggunakan modul susunan pondok.</td>
-                                </tr>
-                                <tr><td colspan="3" class="table-category-header">Pendidikan Umum</td></tr>
-                                <tr>
-                                    <td>13</td>
-                                    <td>Matematika Dasar</td>
-                                    <td>Konsep dasar matematika untuk jenjang SD. Dirangkum dari kurikulum SD.</td>
-                                </tr>
-                                <tr>
-                                    <td>14</td>
-                                    <td>Bahasa Indonesia</td>
-                                    <td>Membaca, menulis, dan memahami Bahasa Indonesia dasar. Dirangkum dari kurikulum SD.</td>
-                                </tr>
-                                <tr>
-                                    <td>15</td>
-                                    <td>Ilmu Pengetahuan Alam (Dasar)</td>
-                                    <td>Pengenalan konsep dasar IPA. Dirangkum dari kurikulum SD.</td>
-                                </tr>
-                                <tr>
-                                    <td>16</td>
-                                    <td>Ilmu Pengetahuan Sosial (Dasar)</td>
-                                    <td>Pengenalan konsep dasar IPS. Dirangkum dari kurikulum SD.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Tsanawiyah Tab Pane -->
-                <div class="tab-pane fade" id="pills-tsanawiyah" role="tabpanel" aria-labelledby="pills-tsanawiyah-tab">
-                    <h4 class="text-center text-primary mb-4">Kurikulum Marhalah Tsanawiyah (Setingkat SMP/MTs)</h4>
-                    <div class="table-responsive">
-                        <table class="table table-striped table-hover table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="width: 5%;">No.</th>
-                                    <th style="width: 30%;">Mata Pelajaran / Modul</th>
-                                    <th style="width: 65%;">Deskripsi / Materi Pokok</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr><td colspan="3" class="table-category-header">Tahfizh Al-Qur'an</td></tr>
-                                <tr>
-                                    <td>1</td>
-                                    <td>Tahfizh Al-Qur'an</td>
-                                    <td>Target Hafalan: Juz -. Metode: -.</td>
-                                </tr>
-                                <tr><td colspan="3" class="table-category-header">Diniyah & Ilmu Syari'ah</td></tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td>Aqidah</td>
-                                    <td>Pendalaman materi aqidah Islam. Diambil dari kurikulum Saudi Arabia.</td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td>Fikih</td>
-                                    <td>Pengenalan fikih yang berkaitan dengan interaksi sosial dan ekonomi. Diambil dari kurikulum Saudi Arabia.</td>
-                                </tr>
-                                <tr>
-                                    <td>4</td>
-                                    <td>Tafsir</td>
-                                    <td>Kajian tafsir untuk ayat-ayat Al-Qur'an pilihan. Diambil dari kurikulum Saudi Arabia.</td>
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td>Hadits dan Akhlak</td>
-                                    <td>Mengenal hadits sekaligus mengambil faidah dan belajar akhlak.  Diambil dari kurikulum Saudi Arabia.</td>
-                                </tr>
-                                <tr>
-                                    <td>6</td>
-                                    <td>Siroh Nabawiyah</td>
-                                    <td>Pembelajaran sejarah kehidupan Nabi Muhammad shalallahu'alaihi wa sallam. Diambil dari kitab Khulashah Nurul Yaqin.</td>
-                                </tr>
-                                <tr><td colspan="3" class="table-category-header">Ilmu Bahasa</td></tr>
-                                <tr>
-                                    <td>7</td>
-                                    <td>Bahasa Arab Percakapan (Muhadatsah)</td>
-                                    <td>Pendalaman dan latihan percakapan aktif dalam Bahasa Arab. Diambil dari kitab Arobyah Lin Nasyiin.</td>
-                                </tr>
-                                <tr>
-                                    <td>8</td>
-                                    <td>Nahwu</td>
-                                    <td>Dasar-dasar lanjutan tata bahasa Arab (Grammar). Diambil dari Nahwu Wadhih dan Al Mumti Nahwu.</td>
-                                </tr>
-                                <tr>
-                                    <td>9</td>
-                                    <td>Shorof</td>
-                                    <td>Dasar-dasar lanjutan perubahan kata. Menggunakan modul susunan pondok dan kitab Silsilah Ta'lim Lughah Al Arabiyah - Shorof.</td>
-                                </tr>
-                                <tr>
-                                    <td>10</td>
-                                    <td>Tajwid</td>
-                                    <td>Dasar-dasar tajwid lanjutan. Diambil dari Hidayatush Shibyan.</td>
-                                </tr>
-                                <tr>
-                                    <td>11</td>
-                                    <td>Tahaji</td>
-                                    <td>Mempelajari cara menulis dan membaca huruf hijaiyah. Menggunakan modul susunan pondok.</td>
-                                </tr>
-                                <tr><td colspan="3" class="table-category-header">Pendidikan Umum (PKBM)</td></tr>
-                                <tr>
-                                    <td>12</td>
-                                    <td>Matematika</td>
-                                    <td>Materi matematika setingkat SMP.</td>
-                                </tr>
-                                <tr>
-                                    <td>13</td>
-                                    <td>Ilmu Pengetahuan Alam (IPA)</td>
-                                    <td>Materi IPA setingkat SMP.</td>
-                                </tr>
-                                <tr>
-                                    <td>14</td>
-                                    <td>Ilmu Pengetahuan Sosial (IPS)</td>
-                                    <td>Materi IPS setingkat SMP.</td>
-                                </tr>
-                                <tr>
-                                    <td>15</td>
-                                    <td>Bahasa Indonesia</td>
-                                    <td>Pendalaman Bahasa Indonesia.</td>
-                                </tr>
-                                <tr>
-                                    <td>16</td>
-                                    <td>Bahasa Inggris (Dasar)</td>
-                                    <td>Pengenalan dasar Bahasa Inggris.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Aliyah Tab Pane -->
-                <div class="tab-pane fade" id="pills-aliyah" role="tabpanel" aria-labelledby="pills-aliyah-tab">
-                    <h4 class="text-center text-primary mb-4">Kurikulum Marhalah Aliyah (Setingkat SMA/MA)</h4>
-                    <div class="table-responsive">
-                        <table class="table table-striped table-hover table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="width: 5%;">No.</th>
-                                    <th style="width: 30%;">Mata Pelajaran / Modul</th>
-                                    <th style="width: 65%;">Deskripsi / Materi Pokok</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr><td colspan="3" class="table-category-header">Tahfizh Al-Qur'an</td></tr>
-                                <tr>
-                                    <td>1</td>
-                                    <td>Tahfizh Al-Qur'an</td>
-                                    <td>Target Hafalan: Juz 1-30 (penyelesaian dan mutqin). Metode: -.</td>
-                                </tr>
-                                <tr><td colspan="3" class="table-category-header">Diniyah & Ilmu Syari'ah</td></tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td>Aqidah</td>
-                                    <td>Pendalaman materi aqidah Islam. Menggunakan kitab Ushul Tsalatsah, Qawaidul Arba, Lumatul Itiqad, Mulakhos Kitabut Tauhid, dan Aqidah Wasithiyah.</td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td>Tauhid</td>
-                                    <td>Pendalaman materi aqidah Islam. Menggunakan kitab Kasyfus Syubuhat.</td>
-                                </tr>
-                                <tr>
-                                    <td>4</td>
-                                    <td>Fikih</td>
-                                    <td>Pendalaman ilmu fikih. Menggunakan kitab Fikih Muyassar.</td>
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td>Ushul Fikih</td>
-                                    <td>Kaidah-kaidah dalam penetapan hukum Islam. Menggunakan kitab Qawaidul Fiqih.</td>
-                                </tr>
-                                <tr>
-                                    <td>6</td>
-                                    <td>Ushul Tafsir</td>
-                                    <td>Studi ilmu-ilmu Al-Qur'an. Menggunakan kitab Ushul Tafsir.</td>
-                                </tr>
-                                <tr>
-                                    <td>7</td>
-                                    <td>Mustholah Hadits</td>
-                                    <td>Studi ilmu-ilmu hadits. Menggunakan kitab Mustholah Hadits.</td>
-                                </tr>
-                                <tr>
-                                    <td>8</td>
-                                    <td>Faraid</td>
-                                    <td>Studi ilmu-ilmu waris. Menggunakan kitab Faraid karya Ustadz Muhammad Rijal, Lc..</td>
-                                </tr>
-                                <tr><td colspan="3" class="table-category-header">Ilmu Bahasa</td></tr>
-                                <tr>
-                                    <td>9</td>
-                                    <td>Bahasa Arab Percakapan</td>
-                                    <td>Pendalaman Bahasa Arab tingkat lanjut. Menggunakan kitab Arobyah Lin Nasyiin dan Durusul Lughoh.</td>
-                                </tr>
-                                <tr>
-                                    <td>10</td>
-                                    <td>Nahwu</td>
-                                    <td>Pendalaman tata bahasa Arab (Grammar). Menggunakan kitab Nahwu Wadhih dan Al Mumti Nahwu, Mulakhos Qawaidul Lughah, dan Tajlun Nada.</td>
-                                </tr>
-                                <tr>
-                                    <td>11</td>
-                                    <td>Shorof</td>
-                                    <td>Pendalaman ilmu perubahan kata. Menggunakan kitab Silsilah Ta'lim Lughah Al Arabiyah - Shorof dan Amtsilah Tashrifiyah.</td>
-                                </tr>
-                                <tr>
-                                    <td>12</td>
-                                    <td>Tajwid</td>
-                                    <td>Pendalaman tajwid lanjutan. Menggunakan kitab Syarah Tuhfathul Athfal..</td>
-                                </tr>
-                                <tr><td colspan="3" class="table-category-header">Pendidikan Umum (PKBM)</td></tr>
-                                <tr>
-                                    <td>13</td>
-                                    <td>Matematika Lanjutan</td>
-                                    <td>Materi matematika setingkat SMA.</td>
-                                </tr>
-                                <tr>
-                                    <td>14</td>
-                                    <td>Ilmu Pengetahuan Alam (IPA) Lanjutan</td>
-                                    <td>Materi IPA setingkat SMA.</td>
-                                </tr>
-                                <tr>
-                                    <td>15</td>
-                                    <td>Ilmu Pengetahuan Sosial (IPS) Lanjutan</td>
-                                    <td>Materi IPS setingkat SMA.</td>
-                                </tr>
-                                <tr>
-                                    <td>16</td>
-                                    <td>Bahasa Indonesia</td>
-                                    <td>Pendalaman Bahasa Indonesia.</td>
-                                </tr>
-                                <tr>
-                                    <td>17</td>
-                                    <td>Bahasa Inggris</td>
-                                    <td>Pendalaman Bahasa Inggris.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+    <!-- 2. Detail Kurikulum (Accordion Cards) -->
+    <section id="detail-kurikulum" class="py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="lg:text-center mb-12">
+                <h2 class="text-base text-warna-utama font-semibold tracking-wide uppercase">Sistem Marhalah</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    3 Jenjang Utama Pembelajaran
+                </p>
             </div>
 
-            <!-- Kegiatan Penunjang Section -->
-            <div class="row mt-5 animate-on-scroll">
-                <div class="col-12">
-                    <h3 class="section-title" style="font-size: 2rem; margin-bottom: 30px;">Kegiatan Penunjang</h3>
-                </div>
-                <div class="col-lg-12 mx-auto">
-                    <div class="card">
-                        <div class="card-body text-start">
-                            <p class="lead text-center">Selain kurikulum inti, santri juga dibekali dengan berbagai kegiatan penunjang untuk mengembangkan potensi diri dan keterampilan hidup:</p>
-                            <div class="row mt-4">
-                                <div class="col-md-6">
-                                    <ul class="program-category-list">
-                                        <li><i class="bi bi-star-fill text-warning"></i> Beladiri</li>
-                                        <li><i class="bi bi-laptop-fill text-warning"></i> Komputer</li>
-                                        <li><i class="bi bi-gear-fill text-warning"></i> Otomotif</li>
-                                    </ul>
+            <div class="space-y-6">
+
+                <!-- MARHALAH 1: IBTIDAIYAH -->
+                <div class="bg-white rounded-xl shadow-2xl overflow-hidden border-t-8 border-warna-utama">
+                    <button class="w-full text-left p-6 flex justify-between items-center bg-green-50 hover:bg-green-100 transition duration-300" 
+                            onclick="toggleAccordion('ibtidaiyah')">
+                        <h3 class="text-2xl font-extrabold text-warna-utama flex items-center">
+                            <i class="bi bi-book-half mr-3 text-3xl"></i>
+                            Jenjang Ibtidaiyah (Dasar)
+                        </h3>
+                        <i id="icon-ibtidaiyah" class="bi bi-chevron-down text-2xl text-warna-utama transition-transform duration-300 rotate-180"></i>
+                    </button>
+                    
+                    <div id="content-ibtidaiyah" class="accordion-content open">
+                        <div class="p-6 md:p-8 bg-white border-t border-gray-200">
+                            <p class="text-lg font-semibold text-gray-700 mb-6">Fokus: Pengenalan dasar-dasar ilmu syar'i, Bahasa Arab, dan Tahsin Al-Qur'an.</p>
+                            
+                            <div class="space-y-8">
+        
+                                <!-- KATEGORI 1: Tahfizh Al-Qur'an -->
+                                <div>
+                                    <h4 class="text-2xl font-extrabold text-warna-utama mb-4 border-b-2 border-dashed pb-2 flex items-center">
+                                        <i class="bi bi-person-fill-lock mr-2"></i> Tahfizh Al-Qur'an
+                                    </h4>
+                                    <!-- Subject 1: Tahfizh Al-Qur'an -->
+                                    <div class="p-4 bg-green-50 rounded-lg shadow-md border-l-4 border-green-500">
+                                        <p class="text-lg font-bold text-gray-900">Tahfizh Al-Qur'an</p>
+                                        <p class="text-sm text-gray-700 mt-1">
+                                            Target Hafalan: <strong>Juz 25 - 30 (bertahap)</strong>. Metode: Talaqqi, Setoran, dan Murajaah.
+                                        </p>
+                                    </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <ul class="program-category-list">
-                                        <li><i class="bi bi-egg-fried text-warning"></i> Tataboga</li>
-                                        <li><i class="bi bi-scissors text-warning"></i> Menjahit</li>
-                                        <li><i class="bi bi-book-half text-warning"></i> Kajian Kitab Bersama Asatidz</li>
-                                    </ul>
+
+                                <!-- KATEGORI 2: Diniyah & Ilmu Syari'ah -->
+                                <div>
+                                    <h4 class="text-2xl font-extrabold text-warna-utama mb-4 border-b-2 border-dashed pb-2 flex items-center">
+                                        <i class="bi bi-patch-check-fill mr-2"></i> Diniyah & Ilmu Syari'ah
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <!-- Subject 2: Aqidah -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Aqidah</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Materi dasar tentang keimanan dan rukun iman. Sumber: <strong>Kurikulum Saudi Arabia</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 3: Fikih Ibadah -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Fikih Ibadah</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pembelajaran <strong>Thaharah (bersuci)</strong> dan tata cara <strong>Shalat</strong>. Sumber: <strong>Kurikulum Saudi Arabia</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 4: Akhlak -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Akhlak</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pendidikan akhlak mulia sesuai ajaran Islam. Sumber: <strong>Kurikulum Saudi Arabia</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 5: Hadits -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Hadits</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Hafalan hadits-hadits pendek. Sumber: <strong>Arba'in An Nawawi</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 6: Doa Harian -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Doa Harian</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Hafalan doa sehari-hari. Sumber: <strong>Hisnul Muslim</strong>.
+                                            </p>
+                                        </div>
+                                         <!-- Subject 7: Siroh -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Siroh</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Mengenal teladan mulia dari Nabi Muhammad <em>shallallahu 'alaihi wa sallam</em>, Khulafaur Rasyidin, Daulah Islamiyah, dan para imam Ahlul Hadits. Sumber: <strong>Kurikulum Saudi Arabia</strong>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- KATEGORI 3: Ilmu Bahasa -->
+                                <div>
+                                    <h4 class="text-2xl font-extrabold text-warna-utama mb-4 border-b-2 border-dashed pb-2 flex items-center">
+                                        <i class="bi bi-translate mr-2"></i> Ilmu Bahasa
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <!-- Subject 8: Pengenalan Bahasa Arab -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Pengenalan Bahasa Arab</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pengenalan <strong>Mufradat (kosakata) dasar</strong> hingga percakapan sehari-hari. Modul: <strong>Arobyah Lin Nasyiin</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 9: Shorof -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Shorof</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pengenalan dasar-dasar penyusunan kata dalam bahasa Arab. Modul: <strong>Susunan Pondok</strong>.
+                                            </p>
+                                        </div>
+                                         <!-- Subject 10: Nahwu -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Nahwu</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pengenalan dasar-dasar perubahan kata dalam bahasa Arab. Modul: <strong>Nahwu Wadhih</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 11: Tajwid -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Tajwid</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pengenalan hukum tajwid dalam membaca Al Qur'an. Modul: <strong>Aisar Lish Shighar</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 12: Tahaji -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Tahaji</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Mempelajari cara menulis dan membaca huruf hijaiyah. Modul: <strong>Susunan Pondok</strong>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- KATEGORI 4: Pendidikan Umum -->
+                                <div>
+                                    <h4 class="text-2xl font-extrabold text-warna-utama mb-4 border-b-2 border-dashed pb-2 flex items-center">
+                                        <i class="bi bi-globe mr-2"></i> Pendidikan Umum
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <!-- Subject 13: Matematika Dasar -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Matematika Dasar</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Konsep dasar matematika untuk jenjang SD. Sumber: <strong>Dirangkum dari kurikulum SD</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 14: Bahasa Indonesia -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Bahasa Indonesia</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Membaca, menulis, dan memahami Bahasa Indonesia dasar. Sumber: <strong>Dirangkum dari kurikulum SD</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 15: Ilmu Pengetahuan Alam (Dasar) -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Ilmu Pengetahuan Alam (Dasar)</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pengenalan konsep dasar IPA. Sumber: <strong>Dirangkum dari kurikulum SD</strong>.
+                                            </p>
+                                        </div>
+                                         <!-- Subject 16: Ilmu Pengetahuan Sosial (Dasar) -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Ilmu Pengetahuan Sosial (Dasar)</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pengenalan konsep dasar IPS. Sumber: <strong>Dirangkum dari kurikulum SD</strong>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MARHALAH 2: TSANAWIYAH (CLEANED) -->
+                <div class="bg-white rounded-xl shadow-2xl overflow-hidden border-t-8 border-warna-utama">
+                    <button class="w-full text-left p-6 flex justify-between items-center bg-green-50 hover:bg-green-100 transition duration-300" 
+                            onclick="toggleAccordion('tsanawiyah')">
+                        <h3 class="text-2xl font-extrabold text-warna-utama flex items-center">
+                            <i class="bi bi-journal-bookmark-fill mr-3 text-3xl"></i>
+                            Jenjang Tsanawiyah (Menengah)
+                        </h3>
+                        <i id="icon-tsanawiyah" class="bi bi-chevron-down text-2xl text-warna-utama transition-transform duration-300"></i>
+                    </button>
+                    
+                    <div id="content-tsanawiyah" class="accordion-content">
+                        <div class="p-6 md:p-8 bg-white border-t border-gray-200">
+                             <p class="text-lg font-semibold text-gray-700 mb-6">Fokus: Penguasaan ilmu alat (Nahwu & Shorof) secara intensif dan pendalaman Hadits serta Fiqih (Interaksi Sosial).</p>
+                            
+                            <div class="space-y-8">
+                                <!-- KATEGORI 1: Tahfizh Al-Qur'an -->
+                                <div>
+                                    <h4 class="text-2xl font-extrabold text-warna-utama mb-4 border-b-2 border-dashed pb-2 flex items-center">
+                                        <i class="bi bi-person-fill-lock mr-2"></i> Tahfizh Al-Qur'an
+                                    </h4>
+                                    <!-- Subject 1: Tahfizh Al-Qur'an -->
+                                    <div class="p-4 bg-green-50 rounded-lg shadow-md border-l-4 border-green-500">
+                                        <p class="text-lg font-bold text-gray-900">Tahfizh Al-Qur'an</p>
+                                        <p class="text-sm text-gray-700 mt-1">
+                                            Target Hafalan: <strong>Informasi target hafalan tidak tersedia</strong>. Metode: <strong>Informasi metode tidak tersedia</strong>.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <!-- KATEGORI 2: Diniyah & Ilmu Syari'ah -->
+                                <div>
+                                    <h4 class="text-2xl font-extrabold text-warna-utama mb-4 border-b-2 border-dashed pb-2 flex items-center">
+                                        <i class="bi bi-patch-check-fill mr-2"></i> Diniyah & Ilmu Syari'ah
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <!-- Subject 2: Aqidah -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Aqidah</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pendalaman materi aqidah Islam. Sumber: <strong>Kurikulum Saudi Arabia</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 3: Fikih -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Fikih</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pengenalan fikih yang berkaitan dengan <strong>interaksi sosial dan ekonomi (Muamalah)</strong>. Sumber: <strong>Kurikulum Saudi Arabia</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 4: Tafsir -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Tafsir</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Kajian tafsir untuk ayat-ayat Al-Qur'an pilihan. Sumber: <strong>Kurikulum Saudi Arabia</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 5: Hadits dan Akhlak -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Hadits dan Akhlak</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Mengenal hadits sekaligus mengambil faidah dan belajar akhlak. Sumber: <strong>Kurikulum Saudi Arabia</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 6: Siroh Nabawiyah -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Siroh Nabawiyah</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pembelajaran sejarah kehidupan Nabi Muhammad <em>shallallahu 'alaihi wa sallam</em>. Modul: <strong>Kitab Khulashah Nurul Yaqin</strong>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- KATEGORI 3: Ilmu Bahasa -->
+                                <div>
+                                    <h4 class="text-2xl font-extrabold text-warna-utama mb-4 border-b-2 border-dashed pb-2 flex items-center">
+                                        <i class="bi bi-translate mr-2"></i> Ilmu Bahasa
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <!-- Subject 7: Bahasa Arab Percakapan (Muhadatsah) -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Bahasa Arab Percakapan (Muhadatsah)</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pendalaman dan latihan <strong>percakapan aktif</strong> dalam Bahasa Arab. Modul: <strong>Kitab Arobyah Lin Nasyiin</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 8: Nahwu -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Nahwu</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Dasar-dasar lanjutan <strong>tata bahasa Arab (Grammar)</strong>. Modul: <strong>Nahwu Wadhih</strong> dan <strong>Al Mumti Nahwu</strong>.
+                                            </p>
+                                        </div>
+                                         <!-- Subject 9: Shorof -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Shorof</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Dasar-dasar lanjutan <strong>perubahan kata</strong>. Modul: <strong>Susunan Pondok</strong> dan <strong>Silsilah Ta'lim Lughah Al Arabiyah - Shorof</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 10: Tajwid -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Tajwid</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Dasar-dasar <strong>tajwid lanjutan</strong>. Modul: <strong>Hidayatush Shibyan</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 11: Tahaji -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Tahaji</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Mempelajari cara menulis dan membaca huruf hijaiyah. Modul: <strong>Susunan Pondok</strong>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- KATEGORI 4: Pendidikan Umum (PKBM) -->
+                                <div>
+                                    <h4 class="text-2xl font-extrabold text-warna-utama mb-4 border-b-2 border-dashed pb-2 flex items-center">
+                                        <i class="bi bi-globe mr-2"></i> Pendidikan Umum (PKBM)
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <!-- Subject 12: Matematika -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Matematika</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Materi matematika setingkat <strong>SMP</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 13: Ilmu Pengetahuan Alam (IPA) -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Ilmu Pengetahuan Alam (IPA)</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Materi IPA setingkat <strong>SMP</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 14: Ilmu Pengetahuan Sosial (IPS) -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Ilmu Pengetahuan Sosial (IPS)</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Materi IPS setingkat <strong>SMP</strong>.
+                                            </p>
+                                        </div>
+                                         <!-- Subject 15: Bahasa Indonesia -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Bahasa Indonesia</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pendalaman Bahasa Indonesia.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 16: Bahasa Inggris (Dasar) -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Bahasa Inggris (Dasar)</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pengenalan dasar Bahasa Inggris.
+                                            </p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <!-- MARHALAH 3: ALIYAH (UPDATED) -->
+                <div class="bg-white rounded-xl shadow-2xl overflow-hidden border-t-8 border-warna-utama">
+                    <button class="w-full text-left p-6 flex justify-between items-center bg-green-50 hover:bg-green-100 transition duration-300" 
+                            onclick="toggleAccordion('aliyah')">
+                        <h3 class="text-2xl font-extrabold text-warna-utama flex items-center">
+                            <i class="bi bi-person-workspace mr-3 text-3xl"></i>
+                            Jenjang Aliyah (Mahir)
+                        </h3>
+                        <i id="icon-aliyah" class="bi bi-chevron-down text-2xl text-warna-utama transition-transform duration-300"></i>
+                    </button>
+                    
+                    <div id="content-aliyah" class="accordion-content">
+                        <div class="p-6 md:p-8 bg-white border-t border-gray-200">
+                             <p class="text-lg font-semibold text-gray-700 mb-6">Fokus: Pengkajian ilmu Ushul, Hadits, Fikih, dan Bahasa Arab tingkat mahir.</p>
+                            
+                            <div class="space-y-8">
+                                <!-- KATEGORI 1: Tahfizh Al-Qur'an -->
+                                <div>
+                                    <h4 class="text-2xl font-extrabold text-warna-utama mb-4 border-b-2 border-dashed pb-2 flex items-center">
+                                        <i class="bi bi-person-fill-lock mr-2"></i> Tahfizh Al-Qur'an
+                                    </h4>
+                                    <!-- Subject 1: Tahfizh Al-Qur'an -->
+                                    <div class="p-4 bg-green-50 rounded-lg shadow-md border-l-4 border-green-500">
+                                        <p class="text-lg font-bold text-gray-900">Tahfizh Al-Qur'an</p>
+                                        <p class="text-sm text-gray-700 mt-1">
+                                            Target Hafalan: <strong>Juz 1-30 (penyelesaian dan mutqin)</strong>. Metode: Mutqin dan Murajaah Total.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <!-- KATEGORI 2: Diniyah & Ilmu Syari'ah -->
+                                <div>
+                                    <h4 class="text-2xl font-extrabold text-warna-utama mb-4 border-b-2 border-dashed pb-2 flex items-center">
+                                        <i class="bi bi-patch-check-fill mr-2"></i> Diniyah & Ilmu Syari'ah
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <!-- Subject 2: Aqidah -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Aqidah</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pendalaman materi aqidah Islam. Kitab: <strong>Ushul Tsalatsah, Qawaidul Arba, Lumatul I'tiqad, Mulakhos Kitabut Tauhid, dan Aqidah Wasithiyah</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 3: Tauhid -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Tauhid</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pendalaman materi aqidah Islam. Kitab: <strong>Kasyfus Syubuhat</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 4: Fikih -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Fikih</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pendalaman ilmu fikih. Kitab: <strong>Fikih Muyassar</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 5: Ushul Fikih -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Ushul Fikih</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Kaidah-kaidah dalam penetapan hukum Islam. Kitab: <strong>Qawaidul Fiqih</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 6: Ushul Tafsir -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Ushul Tafsir</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Studi ilmu-ilmu Al-Qur'an (Ulumul Qur'an). Kitab: <strong>Ushul Tafsir</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 7: Mustholah Hadits -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Mustholah Hadits</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Studi ilmu-ilmu hadits (Ilmu Kaidah Hadits). Kitab: <strong>Mustholah Hadits</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 8: Faraid -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Faraid</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Studi ilmu-ilmu waris. Kitab: <strong>Faraid karya Ustadz Muhammad Rijal, Lc.</strong>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- KATEGORI 3: Ilmu Bahasa -->
+                                <div>
+                                    <h4 class="text-2xl font-extrabold text-warna-utama mb-4 border-b-2 border-dashed pb-2 flex items-center">
+                                        <i class="bi bi-translate mr-2"></i> Ilmu Bahasa
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <!-- Subject 9: Bahasa Arab Percakapan (Muhadatsah) -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Bahasa Arab Percakapan</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pendalaman Bahasa Arab tingkat lanjut. Modul: <strong>Arobyah Lin Nasyiin dan Durusul Lughoh</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 10: Nahwu -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Nahwu</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pendalaman tata bahasa Arab (Grammar). Kitab: <strong>Nahwu Wadhih, Al Mumti Nahwu, Mulakhos Qawaidul Lughah, dan Tajlun Nada</strong>.
+                                            </p>
+                                        </div>
+                                         <!-- Subject 11: Shorof -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Shorof</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pendalaman ilmu perubahan kata. Kitab: <strong>Silsilah Ta'lim Lughah Al Arabiyah - Shorof dan Amtsilah Tashrifiyah</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 12: Tajwid -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Tajwid</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pendalaman tajwid lanjutan. Kitab: <strong>Syarah Tuhfathul Athfal</strong>.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- KATEGORI 4: Pendidikan Umum (PKBM) -->
+                                <div>
+                                    <h4 class="text-2xl font-extrabold text-warna-utama mb-4 border-b-2 border-dashed pb-2 flex items-center">
+                                        <i class="bi bi-globe mr-2"></i> Pendidikan Umum (PKBM)
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <!-- Subject 13: Matematika -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Matematika Lanjutan</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Materi matematika setingkat <strong>SMA</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 14: Ilmu Pengetahuan Alam (IPA) -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Ilmu Pengetahuan Alam (IPA) Lanjutan</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Materi IPA setingkat <strong>SMA</strong>.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 15: Ilmu Pengetahuan Sosial (IPS) -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Ilmu Pengetahuan Sosial (IPS) Lanjutan</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Materi IPS setingkat <strong>SMA</strong>.
+                                            </p>
+                                        </div>
+                                         <!-- Subject 16: Bahasa Indonesia -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Bahasa Indonesia</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pendalaman Bahasa Indonesia.
+                                            </p>
+                                        </div>
+                                        <!-- Subject 17: Bahasa Inggris -->
+                                        <div class="p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                                            <p class="text-lg font-bold text-gray-900">Bahasa Inggris</p>
+                                            <p class="text-sm text-gray-700 mt-1">
+                                                Pendalaman Bahasa Inggris.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; <span id="currentYear"></span> Ponpes Tahfizhul Qur'an Al Ittiba' Sumpiuh. Website oleh <a target="_blank" href="https://aiprojek01.my.id">AI Projek</a>.</p>
+    <!-- 3. Footer (Mengikuti Gaya donasi.html) -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-gray-700 pb-8 mb-8">
+                <!-- Kolom 1: Logo/Nama -->
+                <div>
+                    <h4 class="text-2xl font-extrabold text-warna-utama mb-3">Al-Ittiba'</h4>
+                    <p class="text-gray-400 text-sm">Pondok Pesantren Ahlussunnah Sumpiuh.</p>
+                </div>
+                <!-- Kolom 2: Kontak -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-warna-utama">Hubungi Kami</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><i class="bi bi-whatsapp mr-2"></i> WA: +6282322138665</li>
+                        <li><i class="bi bi-telephone-fill mr-2"></i> Telp: +6282326437384</li>
+                    </ul>
+                </div>
+                <!-- Kolom 3: Lokasi -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-warna-utama">Akses Cepat</h4>
+                    <p class="text-gray-400 text-sm mb-2">
+                        <i class="bi bi-geo-alt-fill mr-2"></i> 
+                        Sumpiuh, Banyumas, Jawa Tengah.
+                    </p>
+                    <a href="https://maps.app.goo.gl/7MJAoieB7GA2RPvV7" target="_blank" class="text-sm font-semibold text-white hover:text-warna-utama transition duration-150">
+                         Lihat Peta Lokasi Ponpes <i class="bi bi-arrow-right-short"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <p class="text-center text-sm text-gray-500">
+                &copy; <span id="current-year"></span> Ponpes Al-Ittiba' Sumpiuh. Website oleh 
+                <a href="https://aiprojek01.my.id" target="_blank" class="hover:text-warna-utama transition duration-150">
+                    AI Projek.
+                </a>
+            </p>
         </div>
     </footer>
 
-    <!-- Bootstrap JS Bundle (Popper included) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- JavaScript untuk Accordion dan Dynamic Year -->
     <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-        
-        // New script for auto-collapse navbar
-        document.addEventListener('DOMContentLoaded', () => {
-            const navbarCollapse = document.getElementById('navbarNav');
-            const navbarToggler = document.querySelector('.navbar-toggler');
-            if (navbarCollapse) {
-                const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
-                    toggle: false
-                });
-
-                // Auto collapse when a nav-link is clicked
-                document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
-                    link.addEventListener('click', () => {
-                        if (navbarCollapse.classList.contains('show')) {
-                            bsCollapse.hide();
-                        }
-                    });
-                });
-
-                // Auto collapse when clicking outside the navbar
-                document.addEventListener('click', (event) => {
-                    const isClickInsideNavbar = navbarCollapse.contains(event.target);
-                    const isClickOnToggler = navbarToggler.contains(event.target);
-
-                    if (!isClickInsideNavbar && !isClickOnToggler) {
-                        if (navbarCollapse.classList.contains('show')) {
-                            bsCollapse.hide();
-                        }
+        // --- Accordion Toggle Logic ---
+        function toggleAccordion(marhalahId) {
+            const content = document.getElementById(`content-${marhalahId}`);
+            const icon = document.getElementById(`icon-${marhalahId}`);
+            
+            // Tutup semua yang terbuka kecuali yang diklik
+            document.querySelectorAll('.accordion-content').forEach(item => {
+                if (item.id !== content.id && item.classList.contains('open')) {
+                    item.classList.remove('open');
+                    // Cari ikon yang terkait dan putar kembali
+                    const associatedIconId = item.id.replace('content-', 'icon-');
+                    const associatedIcon = document.getElementById(associatedIconId);
+                    if (associatedIcon) {
+                         associatedIcon.classList.remove('rotate-180');
                     }
-                });
-            }
-        });        
-
-        // Animation on scroll
-        const animateElements = document.querySelectorAll('.animate-on-scroll');
-
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target); // Stop observing once animated
                 }
             });
-        }, {
-            threshold: 0.2 // Trigger when 20% of the element is visible
-        });
 
-        animateElements.forEach(element => {
-            observer.observe(element);
-        });
+            // Buka/Tutup yang diklik
+            content.classList.toggle('open');
+            icon.classList.toggle('rotate-180');
+        }
 
-        // Update current year in footer
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        // --- Footer Dynamic Year Logic ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentYearSpan = document.getElementById('current-year');
+            if (currentYearSpan) {
+                currentYearSpan.textContent = new Date().getFullYear();
+            }
+            
+            // Secara default, buka Ibtidaiyah saat halaman dimuat
+            // Sudah ditambahkan di HTML: content-ibtidaiyah.classList.add('open'); icon-ibtidaiyah.classList.add('rotate-180');
+        });
     </script>
 </body>
 </html>
