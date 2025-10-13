@@ -3,621 +3,862 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Pondok Pesantren Tahfizhul Qur'an Al Ittiba' Sumpiuh - Pendidikan Islam terpadu dengan fokus hafalan Al-Qur'an, ilmu syariah, dan pendidikan umum.">
-    <meta name="keywords" content="pondok pesantren, tahfizh, Al-Qur'an, Al Ittiba' Sumpiuh, pendidikan Islam, hafalan Quran, diniyah, ilmu syariah, PKBM, ijazah formal">
-    <meta name="author" content="Pondok Pesantren Tahfizhul Qur'an Al Ittiba'">
-	<link rel="icon" type="image/x-icon" href="img/favicon.png">
-    <meta name="og:image" content="img/logo.jpg">
-    <title>Pondok Pesantren Tahfizhul Qur'an Al Ittiba' Sumpiuh</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <!-- Bootstrap Icons CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- Google Fonts - Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Ponpes Al-Ittiba' - Pendidikan Agama dan Ilmu Umum</title>
+    
+    <!-- START: SEO META TAGS -->
+    <!-- Deskripsi: Ringkasan singkat yang muncul di hasil pencarian Google -->
+    <meta name="description" content="Pondok Pesantren Al-Ittiba' Sumpiuh. Pusat pendidikan tahfizh Al-Qur'an dan ilmu syariah terpadu untuk mencetak generasi Qur'ani yang berakhlak mulia. Daftar sekarang!">
+    <!-- Kata Kunci (Keywords): Membantu mesin pencari memahami topik halaman -->
+    <meta name="keywords" content="Ponpes Al-Ittiba, Pesantren Tahfizh Sumpiuh, Sekolah Islam Terpadu, Pendidikan Santri, Tahfidz Al-Qur'an, Pondok Pesantren Banyumas">
+    
+    <!-- Open Graph (OG) Tags untuk Social Media Sharing (Facebook, WhatsApp, dsb.) -->
+    <meta property="og:title" content="Ponpes Al-Ittiba' Sumpiuh - Mencetak Generasi Qur'ani">
+    <meta property="og:description" content="Pusat pendidikan tahfizh Al-Qur'an dan ilmu syariah terpadu untuk mencetak generasi Qur'ani yang berakhlak mulia.">
+    <meta property="og:type" content="website">
+    <!-- Ganti URL ini dengan URL website resmi Anda jika sudah live -->
+    <meta property="og:url" content="https://alittiba-sumpiuh.pages.dev"> 
+    <!-- Ganti URL ini dengan URL gambar logo/banner ponpes yang menarik -->
+    <meta property="og:image" content="img/cover.jpg"> 
+    
+    <!-- Twitter Card (Untuk sharing di Twitter/X) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@AlIttibaPonpes"> <!-- Ganti dengan akun Twitter resmi jika ada -->
+    <!-- END: SEO META TAGS -->
+
+    <!-- Memuat Tailwind CSS melalui CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    
     <style>
+        /* Definisi Warna Tema Kustom (Hijau Kalem) */
+        :root {
+            --warna-utama: #6AA84F; /* Hijau yang lembut dan teduh */
+        }
+        .bg-warna-tema { 
+            background-color: var(--warna-utama);
+        }
+        .text-warna-tema { 
+            color: var(--warna-utama);
+        }
+        .border-warna-tema { 
+            border-color: var(--warna-utama);
+        }
+        
+        /* Tambahkan bayangan teks agar teks putih di Hero terlihat jelas */
+        .text-shadow-lg {
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Menambahkan smooth scroll via CSS (sebagai fallback) */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Menggunakan Font Inter (Tailwind default) */
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f8f9fa;
-            color: #343a40;
         }
-        .navbar {
-            background-color: #007bff !important; /* Primary blue */
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        .navbar-brand, .nav-link {
-            color: #fff !important;
-            font-weight: 500;
-        }
-        .nav-link:hover {
-            color: #e2e6ea !important;
-        }
-        .navbar-toggler {
-            /* Mengatur warna border dan latar belakang tombol burger */
-            border-color: #f8f9fa !important;
-        }
-        .navbar-toggler-icon {
-            /* Mengubah warna ikon burger menjadi putih agar kontras dengan warna navbar biru */
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-        }
-        .hero-section {
-            background: linear-gradient(rgba(0, 123, 255, 0.7), rgba(0, 123, 255, 0.9)), url('img/cover.jpg') no-repeat center center;
+        
+        /* Gaya Khusus untuk Background Hero Section */
+        .hero-bg {
+            background-image: url('img/cover.jpg');
             background-size: cover;
-            color: #fff;
-            padding: 200px 0;
-            text-align: center;
-            border-bottom-left-radius: 50px;
-            border-bottom-right-radius: 50px;
-            animation: fadeIn 1.5s ease-out;
-            height:25%
-        }
-        .hero-section h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            animation: slideInUp 1s ease-out;
-        }
-        .hero-section p {
-            font-size: 1.25rem;
-            animation: fadeIn 2s ease-out;
-        }
-        .section-padding {
-            padding: 80px 0;
-        }
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 600;
-            color: #007bff;
-            margin-bottom: 50px;
-            text-align: center;
-            position: relative;
-        }
-        .section-title::after {
-            content: '';
-            width: 80px;
-            height: 4px;
-            background-color: #007bff;
-            position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 2px;
-        }
-        .card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            overflow: hidden; /* Ensure rounded corners apply to content */
-        }
-        .card:hover {
-            transform: translateY(-10px) scale(1.02); /* Added slight scale */
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        }
-        .card-header {
-            background: linear-gradient(to right, #007bff, #0056b3); /* Gradient for header */
-            color: #fff;
-            font-weight: 600;
-            border-top-left-radius: 15px;
-            border-top-right-radius: 15px;
-            padding: 15px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-        .card-body ul {
-            list-style: none;
-            padding-left: 0;
-        }
-        .card-body ul li {
-            padding: 10px 0; /* Increased padding */
-            border-bottom: 1px dashed #e9ecef;
-            transition: background-color 0.3s ease; /* Smooth transition for hover */
-        }
-        .card-body ul li:last-child {
-            border-bottom: none;
-        }
-        .card-body ul li:hover {
-            background-color: #e9ecef; /* Highlight on hover */
-            border-radius: 5px;
-        }
-        .icon-large {
-            font-size: 3rem; /* Larger icons */
-            color: #fff; /* Icons in header are white */
-            margin-bottom: 10px;
-            transition: transform 0.3s ease;
-        }
-        .card:hover .icon-large {
-            transform: scale(1.1); /* Icon animation on card hover */
-        }
-        .program-icon {
-            font-size: 1.5rem; /* Icon size for program list */
-            margin-right: 10px;
-        }
-        .map-container {
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-        }
-        .map-container iframe {
-            width: 100%;
-            height: 450px;
-            border: 0;
-        }
-        .form-control, .form-select { /* Added .form-select */
-            border-radius: 10px;
-            padding: 12px 15px;
-            border: 1px solid #ced4da;
-        }
-        .form-control:focus, .form-select:focus { /* Added .form-select */
-            border-color: #007bff;
-            box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
-        }
-        .btn-whatsapp {
-            background-color: #25d366; /* WhatsApp green */
-            color: #fff;
-            border-radius: 10px;
-            padding: 12px 25px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-        }
-        .btn-whatsapp:hover {
-            background-color: #1da851;
-            transform: translateY(-2px);
-            color: #fff;
-        }
-        footer {
-            background-color: #343a40;
-            color: #fff;
-            padding: 40px 0;
-            text-align: center;
-            border-top-left-radius: 50px;
-            border-top-right-radius: 50px;
-        }
-        footer p {
-            margin-bottom: 0;
-        }
-        footer a {
-			color:white;
-			text-decoration:none
-		}
-        footer a:hover {
-			color:white;
-			text-decoration:underline;
-		}
-
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes slideInUp {
-            from { transform: translateY(50px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .animate-on-scroll {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-        .animate-on-scroll.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        /* New styles for improved Kurikulum section */
-        .program-description {
-            font-size: 0.95rem;
-            color: #555;
-            margin-top: 10px;
-            margin-bottom: 15px;
-            line-height: 1.6;
-        }
-        .program-list-item {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 8px;
-        }
-        .program-list-item .bi {
-            flex-shrink: 0;
-            margin-top: 2px; /* Align icon with text */
+            background-position: center;
+            /* Efek Parallax: membuat gambar latar belakang tetap saat scrolling, memberikan kesan zoom elegan */
+            background-attachment: fixed; 
         }
 
-        /* Styles for "Baca Selengkapnya" content */
-        #moreAboutContent {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.7s ease-out, opacity 0.7s ease-out;
-            opacity: 0;
+        /* CSS Kustom untuk Animasi Ikon Panah Lompat */
+        @keyframes bounce-custom {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-8px); 
+            }
+            60% {
+                transform: translateY(-4px); 
+            }
         }
-        #moreAboutContent.show {
-            max-height: 2000px; /* Adjust as needed based on content height */
+        
+        .animate-bounce-custom {
+            animation: bounce-custom 1.5s infinite; 
+            display: block; 
+        }
+
+        /* --- START: Gaya Transisi Fade untuk Tab Content --- */
+        .tab-content {
+            /* Transisi opacity untuk efek fade */
+            transition: opacity 0.3s ease-in-out; 
+            /* Menghindari masalah CLS (Cumulative Layout Shift) saat konten berubah */
+            min-height: 250px; 
+        }
+        /* Kelas yang akan ditambahkan oleh JS untuk menampilkan konten */
+        .tab-content.show {
             opacity: 1;
         }
-        #moreAboutContent p {
-            margin-bottom: 1rem;
-        }
+        /* --- END: Gaya Transisi Fade untuk Tab Content --- */
     </style>
 </head>
-<body>
+<body class="font-sans text-gray-800">
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#">Ponpes Al Ittiba' Sumpiuh</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#beranda">Beranda</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#tentang">Tentang Kami</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#jenjang">Jenjang Pendidikan</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#kurikulum">Kurikulum</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#kontak">Kontak</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="gallery.html">Gallery</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="psb.html">PSB</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="donate.html">Donasi</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="beranda" class="hero-section d-flex align-items-center">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-10 mx-auto">
-                    <h1>Selamat Datang di Pondok Pesantren Tahfizhul Qur'an Al Ittiba' Sumpiuh</h1>
-                    <p class="lead">Mencetak generasi Qur'ani yang berakhlak mulia, berilmu amaliah, dan berjiwa mandiri.</p>
+    <!-- 1. Header & Navigation (Navbar) -->
+    <header class="shadow-lg sticky top-0 bg-white z-50 rounded-b-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4 md:justify-start md:space-x-10">
+                <div class="flex justify-start lg:w-0 lg:flex-1">
+                    <a href="#" class="text-2xl font-extrabold text-warna-tema tracking-wider">Al-Ittiba' Sumpiuh</a>
+                </div>
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex space-x-10">
+                    <a href="#hero" class="text-base font-medium text-gray-600 hover:text-warna-tema transition duration-150 p-2 rounded-md hover:bg-gray-50">Beranda</a>
+                    <a href="#profil" class="text-base font-medium text-gray-600 hover:text-warna-tema transition duration-150 p-2 rounded-md hover:bg-gray-50">Profil</a>
+                    <a href="#pendidikan" class="text-base font-medium text-gray-600 hover:text-warna-tema transition duration-150 p-2 rounded-md hover:bg-gray-50">Pendidikan</a>
+                    <a href="#fasilitas" class="text-base font-medium text-gray-600 hover:text-warna-tema transition duration-150 p-2 rounded-md hover:bg-gray-50">Fasilitas</a>
+                    <a href="galeri.html" class="text-base font-medium text-gray-600 hover:text-warna-tema transition duration-150 p-2 rounded-md hover:bg-gray-50">Galeri</a>
+                    <a href="#ppdb" class="text-base font-medium text-gray-600 hover:text-warna-tema transition duration-150 p-2 rounded-md hover:bg-gray-50">PSB</a>
+                    <a href="#informasi" class="text-base font-medium text-gray-600 hover:text-warna-tema transition duration-150 p-2 rounded-md hover:bg-gray-50">Informasi</a>
+                    <a href="donasi.html" class="text-base font-medium text-gray-600 hover:text-warna-tema transition duration-150 p-2 rounded-md hover:bg-gray-50">Donasi</a>
+                </nav>
+                <!-- Tombol Mobile Menu (Hamburger Icon) -->
+                <div class="-mr-2 -my-2 md:hidden">
+                    <button type="button" id="mobile-menu-button" class="bg-white rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-warna-tema shadow-md">
+                        <span class="sr-only">Buka menu</span>
+                        <i class="bi bi-list h-6 w-6 text-2xl" aria-hidden="true"></i>
+                    </button>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Tentang Kami Section -->
-    <section id="tentang" class="section-padding bg-light">
-        <div class="container">
-            <h2 class="section-title animate-on-scroll">Tentang Kami</h2>
-            <div class="row justify-content-center">
-                <div class="col-lg-8 text-center animate-on-scroll">
-                    <p class="lead">Pondok Pesantren Tahfizhul Qur'an Al Ittiba' Sumpiuh adalah lembaga pendidikan Islam yang berkomitmen untuk mendidik santri menjadi penghafal Al-Qur'an yang mutqin, memahami ilmu-ilmu syariah, serta memiliki bekal pendidikan umum yang kuat. Kami mengintegrasikan kurikulum agama dan umum untuk menghasilkan lulusan yang siap menghadapi tantangan dunia dengan landasan iman dan taqwa.</p>
-                    <p>Dengan lingkungan yang kondusif dan bimbingan asatidz yang kompeten, kami berupaya menciptakan suasana belajar yang inspiratif dan produktif, sehingga setiap santri dapat mengembangkan potensi terbaiknya secara holistik.</p>
-
-                    <!-- More About Us Content (Initially hidden) -->
-                    <div id="moreAboutContent" class="mt-4 text-start">
-                        <hr class="mb-4">
-                        <h4 class="mb-3 text-center text-primary">Visi dan Misi Kami</h4>
-                        <p><strong>Visi:</strong> Menjadi tempat pendidikan Al-Qur'an dan ilmu syariah yang melahirkan generasi ulama, hafizh/hafizhah, dan pemimpin masa depan yang berlandaskan Al-Qur'an dan Sunnah.</p>
-                        <p><strong>Misi:</strong></p>
-                        <ul>
-                            <li>Menyelenggarakan pendidikan tahfizh Al-Qur'an dengan metode yang efektif dan efisien.</li>
-                            <li>Mengajarkan ilmu-ilmu syariah secara komprehensif dan mendalam.</li>
-                            <li>Membentuk karakter santri yang berakhlak mulia, mandiri, dan bertanggung jawab.</li>
-                            <li>Menyediakan lingkungan belajar yang islami, kondusif, dan suportif.</li>
-                            <li>Mengembangkan potensi santri melalui berbagai kegiatan ekstrakurikuler dan keterampilan.</li>
-                        </ul>
-                        <h4 class="mb-3 text-center text-primary mt-5">Sejarah Singkat</h4>
-                        <p>Pondok Pesantren Tahfizhul Qur'an Al Ittiba' didirikan pada tahun 2015 dengan semangat untuk berkontribusi dalam mencetak generasi Qur'ani di Indonesia. Berawal dari majelis taklim kecil, kini Al Ittiba' Sumpiuh berkembang menjadi lembaga pendidikan yang dipercaya masyarakat dalam mendidik putra-putrinya.</p>
-                        <p>Kami berdiri dengan semangat ta'awun 'alal birri wa taqwa (tolong menolong dalam kebaikan dan takwa), fasilitas yang ada adalah bentuk amanah dari ummat dan kami akan terus berusaha untuk meningkatkan kualitas pendidikan dan fasilitas demi tercapainya visi dan misi kami. Dengan dukungan dari berbagai pihak, kami berharap dapat terus memberikan kontribusi nyata bagi kemajuan umat.</p>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden absolute top-0 inset-x-0 p-2 transition transform origin-top-right md:hidden">
+            <div class="rounded-lg shadow-2xl ring-1 ring-black ring-opacity-5 bg-white divide-y-2 divide-gray-50">
+                <div class="pt-5 pb-6 px-5">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-2xl font-extrabold text-warna-tema">Al-Ittiba' Sumpiuh</span>
+                        </div>
+                        <div class="-mr-2">
+                            <button type="button" id="close-menu-button" class="bg-white rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-warna-tema">
+                                <span class="sr-only">Tutup menu</span>
+                                <i class="bi bi-x-lg h-6 w-6 text-2xl" aria-hidden="true"></i>
+                            </button>
+                        </div>
                     </div>
-
-                    <button id="toggleAboutButton" class="btn btn-primary mt-4">Baca Selengkapnya <i class="bi bi-arrow-right"></i></button>
+                    <div class="mt-6">
+                        <nav class="grid gap-y-2">
+                            <a href="#hero" class="-m-3 p-3 flex items-center rounded-md hover:bg-gray-100 text-base font-medium text-gray-900">Beranda</a>
+                            <a href="#profil" class="-m-3 p-3 flex items-center rounded-md hover:bg-gray-100 text-base font-medium text-gray-900">Profil</a>
+                            <a href="#pendidikan" class="-m-3 p-3 flex items-center rounded-md hover:bg-gray-100 text-base font-medium text-gray-900">Pendidikan</a>
+                            <a href="#fasilitas" class="-m-3 p-3 flex items-center rounded-md hover:bg-gray-100 text-base font-medium text-gray-900">Fasilitas</a>
+                            <a href="galeri.html" class="-m-3 p-3 flex items-center rounded-md hover:bg-gray-100 text-base font-medium text-gray-900">Galeri</a>
+                            <a href="#ppdb" class="-m-3 p-3 flex items-center rounded-md hover:bg-gray-100 text-base font-medium text-gray-900">PSB</a>
+                            <a href="#informasi" class="-m-3 p-3 flex items-center rounded-md hover:bg-gray-100 text-base font-medium text-gray-900">Informasi</a>
+                            <a href="donasi.html" class="-m-3 p-3 flex items-center rounded-md hover:bg-gray-100 text-base font-medium text-gray-900">Donasi</a>
+                        </nav>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
+    </header>
 
-    <!-- Jenjang Pendidikan Section -->
-    <section id="jenjang" class="section-padding">
-        <div class="container">
-            <h2 class="section-title animate-on-scroll">Jenjang Pendidikan</h2>
-            <div class="row text-center g-4 justify-content-center">
-                <div class="col-md-4 animate-on-scroll">
-                    <div class="card h-100">
-                        <div class="card-header">
-                            <i class="bi bi-book icon-large"></i>
-                            Marhalah Ibtidaiyah
-                        </div>
-                        <div class="card-body">
-                            <h5 class="card-title">Setingkat SD/MI</h5>
-                            <p class="card-text">Pendidikan dasar yang fokus pada pengenalan Al-Qur'an, dasar-dasar agama, dan mata pelajaran umum sesuai kurikulum SD/MI.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 animate-on-scroll">
-                    <div class="card h-100">
-                        <div class="card-header">
-                            <i class="bi bi-mortarboard icon-large"></i>
-                            Marhalah Tsanawiyah
-                        </div>
-                        <div class="card-body">
-                            <h5 class="card-title">Setingkat SMP/MTs</h5>
-                            <p class="card-text">Pengembangan hafalan Al-Qur'an, pendalaman ilmu syariah, dan pendidikan umum setingkat SMP/MTs.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 animate-on-scroll">
-                    <div class="card h-100">
-                        <div class="card-header">
-                            <i class="bi bi-award icon-large"></i>
-                            Marhalah Aliyah
-                        </div>
-                        <div class="card-body">
-                            <h5 class="card-title">Setingkat SMA/MA</h5>
-                            <p class="card-text">Pemantapan hafalan Al-Qur'an, penguasaan ilmu-ilmu Islam lanjutan, dan persiapan untuk jenjang pendidikan selanjutnya.</p>
-                        </div>
-                    </div>
+    <!-- 2. Hero Section (Banner Utama) -->
+    <section id="hero" class="hero-bg relative rounded-b-xl shadow-inner mb-12 min-h-[60vh] flex items-center justify-center">
+        <!-- Overlay untuk Kontras Teks. -->
+        <div class="absolute inset-0 bg-warna-tema opacity-25 rounded-b-xl"></div>
+        <!-- Konten Hero dengan Z-index agar di atas overlay -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-24 sm:py-32">
+            <div class="text-center">
+                <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-7xl text-shadow-lg">
+                    Ponpes Al-Ittiba' Sumpiuh
+                </h1>
+                <p class="mt-4 max-w-xl mx-auto text-xl text-green-100 text-shadow-lg">
+                    Mencetak Generasi Qur'ani dan Berwawasan Luas.
+                </p>
+                <div class="mt-10 flex justify-center">
+                    <a href="#profil" class="flex items-center justify-center w-16 h-16 rounded-full bg-white text-warna-tema shadow-2xl transition duration-300 transform hover:scale-110" title="Lihat Profil">
+                        <i class="bi bi-arrow-down text-4xl animate-bounce-custom" style="line-height: 1;"></i>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Kurikulum & Program Pendidikan Section -->
-    <section id="kurikulum" class="section-padding bg-light">
-        <div class="container">
-            <h2 class="section-title animate-on-scroll">Kurikulum & Program Pendidikan</h2>
-            <div class="row g-4 justify-content-center">
-                <!-- Tahfizh Al-Qur'an Card -->
-                <div class="col-lg-3 col-md-6 animate-on-scroll">
-                    <div class="card h-100">
-                        <div class="card-header">
-                            <i class="bi bi-journal-check icon-large"></i>
-                            Tahfizh Al-Qur'an
-                        </div>
-                        <div class="card-body">
-                            <p class="program-description">Perjalanan spiritual menghafal Al-Qur'an dengan target personal yang disesuaikan, didukung setoran harian, murojaah intensif, dan evaluasi berkala untuk hafalan yang mutqin dan melekat di hati.</p>
-                            <ul>
-                                <li class="program-list-item"><i class="bi bi-check-circle-fill text-success program-icon"></i>Target hafalan disesuaikan kemampuan dan jenjang santri</li>
-                                <li class="program-list-item"><i class="bi bi-check-circle-fill text-success program-icon"></i>Setoran, murojaah, dan evaluasi berkala</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+    <!-- 3. Profil Lengkap (Tentang Kami, Visi/Misi, Sejarah) -->
+    <section id="profil" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="lg:text-center">
+                <h2 class="text-base text-warna-tema font-semibold tracking-wide uppercase">Profil Pesantren</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Mengenal Lebih Dekat Ponpes Al-Ittiba' Sumpiuh
+                </p>
+            </div>
 
-                <!-- Diniyah dan Ilmu Syari'ah Card -->
-                <div class="col-lg-3 col-md-6 animate-on-scroll">
-                    <div class="card h-100">
-                        <div class="card-header">
-                            <i class="bi bi-book-half icon-large"></i>
-                            Diniyah & Ilmu Syari'ah
-                        </div>
-                        <div class="card-body">
-                            <p class="program-description">Membangun fondasi keilmuan Islam yang kokoh melalui pembelajaran Aqidah, Fikih, Tafsir, Akhlak, Hadits, Siroh, dan praktik doa. Dilengkapi dengan penguasaan Bahasa Arab aktif untuk memahami sumber-sumber Islam secara langsung.</p>
-                            <ul>
-                                <li class="program-list-item"><i class="bi bi-check-circle-fill text-success program-icon"></i>Aqidah, Fikih, Tafsir, Akhlak, Hadits, Siroh, dan Doa</li>
-                                <li class="program-list-item"><i class="bi bi-check-circle-fill text-success program-icon"></i>Bahasa Arab dan Percakapan (Muhadatsah)</li>
-                            </ul>
-                        </div>
+            <!-- Bagian 1: 3 Keunggulan Utama (Kartu Menonjol) -->
+            <div class="mt-12 grid gap-6 md:grid-cols-3">
+                <!-- Keunggulan 1: Kurikulum Terpadu -->
+                <div class="p-6 bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-b-4 border-warna-tema text-center">
+                    <div class="flex items-center justify-center h-14 w-14 rounded-full bg-warna-tema text-white shadow-lg mx-auto mb-4">
+                        <i class="bi bi-book text-3xl"></i>
                     </div>
+                    <p class="text-xl font-bold text-gray-900">Kurikulum Terpadu</p>
+                    <dd class="mt-2 text-sm text-gray-600">
+                        Menggabungkan Tahfizh Al-Qur'an, pendalaman Bahasa Arab, Ilmu Dinniyah dan ilmu umum yang relevan.
+                    </dd>
                 </div>
-
-                <!-- Umum (PKBM/Ijazah Formal) Card -->
-                <div class="col-lg-3 col-md-6 animate-on-scroll">
-                    <div class="card h-100">
-                        <div class="card-header">
-                            <i class="bi bi-mortarboard-fill icon-large"></i>
-                            Pendidikan Umum
-                        </div>
-                        <div class="card-body">
-                            <p class="program-description">Melengkapi bekal pendidikan dengan mata pelajaran umum esensial seperti Matematika, IPA, IPS, dan Bahasa Indonesia, memastikan santri siap menghadapi ujian formal (PKBM) dan melanjutkan ke jenjang pendidikan yang lebih tinggi.</p>
-                            <ul>
-                                <li class="program-list-item"><i class="bi bi-check-circle-fill text-success program-icon"></i>Matematika, IPA, IPS, Bahasa Indonesia</li>
-                                <li class="program-list-item"><i class="bi bi-check-circle-fill text-success program-icon"></i>Termasuk untuk PKBM/Ijazah Formal</li>
-                            </ul>
-                        </div>
+                <!-- Keunggulan 2: Lingkungan Islami -->
+                <div class="p-6 bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-b-4 border-warna-tema text-center">
+                    <div class="flex items-center justify-center h-14 w-14 rounded-full bg-warna-tema text-white shadow-lg mx-auto mb-4">
+                        <i class="bi bi-house-door-fill text-3xl"></i>
                     </div>
+                    <p class="text-xl font-bold text-gray-900">Lingkungan Islami</p>
+                    <dd class="mt-2 text-sm text-gray-600">
+                        Berupaya fokus pada pembinaan karakter (Akhlakul Karimah) dan suasana kekeluargaan yang suportif.
+                    </dd>
                 </div>
-
-                <!-- Kegiatan Penunjang Card (Reverted to single card) -->
-                <div class="col-lg-3 col-md-6 animate-on-scroll">
-                    <div class="card h-100">
-                        <div class="card-header">
-                            <i class="bi bi-lightbulb icon-large"></i>
-                            Kegiatan Penunjang
-                        </div>
-                        <div class="card-body">
-                            <p class="program-description">Mengembangkan potensi diri melalui beragam kegiatan penunjang yang melatih kemandirian dan keterampilan hidup, serta memperdalam ilmu agama melalui kajian intensif.</p>
-                            <ul>
-                                <li class="program-list-item"><i class="bi bi-star-fill text-warning program-icon"></i>Beladiri</li>
-                                <li class="program-list-item"><i class="bi bi-laptop-fill text-warning program-icon"></i>Komputer</li>
-                                <li class="program-list-item"><i class="bi bi-gear-fill text-warning program-icon"></i>Otomotif</li>
-                                <li class="program-list-item"><i class="bi bi-egg-fried text-warning program-icon"></i>Tataboga</li>
-                                <li class="program-list-item"><i class="bi bi-scissors text-warning program-icon"></i>Menjahit</li>
-                                <li class="program-list-item"><i class="bi bi-book-half text-warning program-icon"></i>Kajian Kitab Bersama Asatidz</li>
-                            </ul>
-                        </div>
+                <!-- Keunggulan 3: Tenaga Pendidik -->
+                <div class="p-6 bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-b-4 border-warna-tema text-center">
+                    <div class="flex items-center justify-center h-14 w-14 rounded-full bg-warna-tema text-white shadow-lg mx-auto mb-4">
+                        <i class="bi bi-person-badge text-3xl"></i>
                     </div>
-                </div>   
-              </div>
-       
-			<div class="d-grid gap-2 col-lg-8 col-xl-2 mx-auto">
-			  <a class="btn btn-primary mt-5" href="kurikulum.html">Selengkapnya <i class="bi bi-arrow-right"></i></a>
-			</div>
+                    <p class="text-xl font-bold text-gray-900">Tenaga Pendidik</p>
+                    <dd class="mt-2 text-sm text-gray-600">
+                        Dibimbing oleh Ustadz/Ustadzah yang Insyaa Allah kompeten dan berakhlak mulia.
+                    </dd>
+                </div>
+            </div>
+
+            <!-- Bagian 2: Konten Interaktif (Tabbed Interface) -->
+            <div class="mt-16">
+                <!-- Tab Navigation (Buttons) -->
+                <div class="flex border-b border-gray-200 overflow-x-auto mb-8">
+                    <button data-tab-target="about" class="tab-button py-3 px-4 sm:px-8 text-sm sm:text-base font-bold border-b-2 border-warna-tema text-warna-tema transition duration-300 flex-shrink-0">
+                        Tentang Kami
+                    </button>
+                    <button data-tab-target="history" class="tab-button py-3 px-4 sm:px-8 text-sm sm:text-base font-semibold border-b-2 border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 transition duration-300 flex-shrink-0">
+                        Sejarah Singkat
+                    </button>
+                    <button data-tab-target="vision" class="tab-button py-3 px-4 sm:px-8 text-sm sm:text-base font-semibold border-b-2 border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 transition duration-300 flex-shrink-0">
+                        Visi & Misi
+                    </button>
+                </div>
                 
-        </div>
-    </section>
-
-    <!-- Kontak Section -->
-    <section id="kontak" class="section-padding">
-        <div class="container">
-            <h2 class="section-title animate-on-scroll">Hubungi Kami</h2>
-            <div class="row g-4">
-                <div class="col-lg-6 animate-on-scroll">
-                    <div class="map-container">
-                        <!-- Embed Google Map - Replace with your actual location -->
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3954.7432196619307!2d109.35257!3d-7.602898799999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6546736447d211%3A0x54621d2efddc2451!2sMa&#39;had%20Al-Ittiba&#39;%20Sumpiuh!5e0!3m2!1sen!2sid!4v1755922789814!5m2!1sen!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <!-- Tab Content Container -->
+                <div class="p-6 sm:p-8 bg-white rounded-xl shadow-2xl border border-gray-100">
+                    
+                    <!-- Content 1: Tentang Kami (Active by default) -->
+                    <!-- Catatan: Opacity akan diatur oleh JS, 'show' class untuk opacity: 1 -->
+                    <div id="about" class="tab-content space-y-4 show">
+                        <h3 class="text-3xl font-extrabold text-warna-tema flex items-center">
+                            <i class="bi bi-chat-square-text-fill mr-3"></i> Tentang Kami
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            Pondok Pesantren Tahfizhul Qur'an Al Ittiba' Sumpiuh adalah lembaga pendidikan Islam yang berkomitmen untuk mendidik santri menjadi <strong>penghafal Al-Qur'an yang mutqin</strong>, memahami ilmu-ilmu syariah, serta memiliki bekal pendidikan umum yang kuat. Kami mengintegrasikan kurikulum agama dan umum untuk menghasilkan lulusan yang siap menghadapi tantangan dunia dengan landasan iman dan taqwa.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed">
+                            Dengan lingkungan yang baik dan bimbingan <strong>asatidz yang insyaa Allah kompeten</strong>, kami berupaya menciptakan suasana belajar yang inspiratif dan produktif, sehingga setiap santri dapat mengembangkan potensi terbaiknya secara holistik.
+                        </p>
                     </div>
-                    <p class="text-center mt-3 text-muted">Lokasi kami di Dusun Dukuh, RT004/001, Kelurahan Kebokura, Kecamatan Sumpiuh, Kabupaten Banyumas, Jawa Tengah.</p>
-                </div>
-                <div class="col-lg-6 animate-on-scroll">
-                    <div class="card p-4">
-                        <h4 class="mb-4 text-center">Kirim Pesan via WhatsApp</h4>
-                        <form id="whatsappForm">
-                            <div class="mb-3">
-                                <label for="nama" class="form-label">Nama Lengkap</label>
-                                <input type="text" class="form-control" id="nama" placeholder="Masukkan nama Anda" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="email" class="form-label">Email (Opsional)</label>
-                                <input type="email" class="form-control" id="email" placeholder="Masukkan email Anda">
-                            </div>
-                            <div class="mb-3">
-                                <label for="subject" class="form-label">Subjek</label>
-                                <select class="form-select" id="subject" required>
-                                    <option value="">Pilih Subjek</option>
-                                    <option value="Pendaftaran Santri Baru">Pendaftaran Santri Baru</option>
-                                    <option value="Informasi Umum">Informasi Umum</option>
-                                    <option value="Kerja Sama">Kerja Sama</option>
-                                    <option value="Lain-lain">Lain-lain</option>
-                                </select>
-                            </div>
-                            <div class="mb-3">
-                                <label for="pesan" class="form-label">Pesan</label>
-                                <textarea class="form-control" id="pesan" rows="5" placeholder="Tulis pesan Anda di sini..." required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-whatsapp w-100"><i class="bi bi-whatsapp me-2"></i> Kirim Pesan WhatsApp</button>
-                        </form>
+
+                    <!-- Content 2: Sejarah Singkat (Hidden by default) -->
+                    <div id="history" class="tab-content space-y-4 hidden">
+                        <h3 class="text-3xl font-extrabold text-warna-tema flex items-center">
+                            <i class="bi bi-calendar-check-fill mr-3"></i> Sejarah Singkat
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            Pondok Pesantren Tahfizhul Qur'an Al Ittiba' Sumpiuh didirikan pada tahun <strong>2015</strong> dengan semangat untuk berkontribusi dalam mencetak generasi Qur'ani di Indonesia. Berawal dari majelis taklim kecil, kini Al Ittiba' Sumpiuh berkembang menjadi lembaga pendidikan yang dipercaya masyarakat dalam mendidik putra-putrinya.
+                        </p>
+                        <p class="mt-4 text-gray-700 italic leading-relaxed">
+                            Kami berdiri dengan semangat ta'awun 'alal birri wa taqwa (tolong menolong dalam kebaikan dan takwa). Fasilitas yang ada adalah bentuk amanah dari ummat dan kami akan terus berusaha untuk meningkatkan kualitas pendidikan dan fasilitas demi tercapainya visi dan misi kami.
+                        </p>
+                    </div>
+
+                    <!-- Content 3: Visi & Misi (Hidden by default) -->
+                    <div id="vision" class="tab-content space-y-4 hidden">
+                        <h3 class="text-3xl font-extrabold text-warna-tema flex items-center">
+                            <i class="bi bi-lightbulb-fill mr-3"></i> Visi dan Misi Kami
+                        </h3>
+                        
+                        <!-- Visi -->
+                        <div class="mt-6">
+                            <p class="text-xl font-semibold mb-2 text-gray-900">Visi:</p>
+                            <blockquote class="text-gray-700 italic border-l-4 border-warna-tema pl-4">
+                                Menjadi tempat pendidikan Al-Qur'an dan ilmu syariah yang melahirkan generasi ulama, hafizh/hafizhah, dan pemimpin masa depan yang berlandaskan Al-Qur'an dan Sunnah.
+                            </blockquote>
+                        </div>
+                        
+                        <!-- Misi -->
+                        <div class="mt-6">
+                            <p class="text-xl font-semibold mb-3 text-gray-900">Misi:</p>
+                            <ul class="space-y-3 text-gray-700 text-base">
+                                <li class="flex items-start">
+                                    <i class="bi bi-check-circle-fill flex-shrink-0 mt-1 mr-2 text-warna-tema"></i>
+                                    <span>Menyelenggarakan pendidikan tahfizh Al-Qur'an dengan metode yang efektif dan efisien.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="bi bi-check-circle-fill flex-shrink-0 mt-1 mr-2 text-warna-tema"></i>
+                                    <span>Mengajarkan ilmu-ilmu syariah secara komprehensif dan mendalam.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="bi bi-check-circle-fill flex-shrink-0 mt-1 mr-2 text-warna-tema"></i>
+                                    <span>Membentuk karakter santri yang berakhlak mulia, mandiri, dan bertanggung jawab.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="bi bi-check-circle-fill flex-shrink-0 mt-1 mr-2 text-warna-tema"></i>
+                                    <span>Menyediakan lingkungan belajar yang islami, kondusif, dan suportif.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="bi bi-check-circle-fill flex-shrink-0 mt-1 mr-2 text-warna-tema"></i>
+                                    <span>Mengembangkan potensi santri melalui berbagai kegiatan ekstrakurikuler dan keterampilan.</span>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; <span id="currentYear"></span> Ponpes Tahfizhul Qur'an Al Ittiba' Sumpiuh. Website oleh <a target="_blank" href="https://aiprojek01.my.id">AI Projek</a>.</p>
+    <!-- 4. Program Pendidikan -->
+    <section id="pendidikan" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-base text-warna-tema font-semibold tracking-wide uppercase">Jenjang & Fokus</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Program Pendidikan
+                </p>
+            </div>
+
+            <!-- Bagian 4.1: Jenjang Pendidikan (Marhalah) -->
+            <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                
+                <!-- Program 1: Marhalah Ibtidaiyah (SD/MI) -->
+                <div class="p-6 bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-warna-tema flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-warna-tema text-white shadow-lg mb-4">
+                            <i class="bi bi-person-fill text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-warna-tema mb-1">Marhalah Ibtidaiyah</h3>
+                        <p class="text-sm font-semibold text-gray-900 mb-3">(Setingkat SD/MI)</p>
+                        <p class="text-gray-600 text-sm">
+                            Pendidikan dasar yang fokus pada pengenalan <strong>Al-Qur'an</strong>, dasar-dasar agama, dan mata pelajaran umum sesuai kurikulum SD/MI.
+                        </p>
+                    </div>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center px-3 py-1 text-xs font-medium bg-green-100 text-warna-tema rounded-full">
+                            <i class="bi bi-house-door-fill mr-1"></i> Pendidikan Dasar
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Program 2: Marhalah Tsanawiyah (SMP/MTs) -->
+                <div class="p-6 bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-warna-tema flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-warna-tema text-white shadow-lg mb-4">
+                            <i class="bi bi-person-plus-fill text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-warna-tema mb-1">Marhalah Tsanawiyah</h3>
+                        <p class="text-sm font-semibold text-gray-900 mb-3">(Setingkat SMP/MTs)</p>
+                        <p class="text-gray-600 text-sm">
+                            Pengembangan hafalan Al-Qur'an, pendalaman ilmu syariah, dan pendidikan umum setingkat SMP/MTs.
+                        </p>
+                    </div>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center px-3 py-1 text-xs font-medium bg-green-100 text-warna-tema rounded-full">
+                            <i class="bi bi-journal-text mr-1"></i> Pendalaman Syariah
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Program 3: Marhalah Aliyah (SMA/MA) -->
+                <div class="p-6 bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-warna-tema flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-warna-tema text-white shadow-lg mb-4">
+                            <i class="bi bi-mortarboard-fill text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-warna-tema mb-1">Marhalah Aliyah</h3>
+                            <p class="text-sm font-semibold text-gray-900 mb-3">(Setingkat SMA/MA)</p>
+                        <p class="text-gray-600 text-sm">
+                            Pemantapan hafalan Al-Qur'an, penguasaan ilmu-ilmu Islam lanjutan, dan persiapan untuk jenjang pendidikan selanjutnya.
+                        </p>
+                    </div>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center px-3 py-1 text-xs font-medium bg-green-100 text-warna-tema rounded-full">
+                            <i class="bi bi-award-fill mr-1"></i> Pemantapan Lanjutan
+                        </span>
+                        
+                    </div>
+                </div>
+
+                <!-- Program 4: Program Tahfidz (Putri) -->
+                <div class="p-6 bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-warna-tema flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-warna-tema text-white shadow-lg mb-4">
+                            <!-- Ikon buku untuk Tahfidz -->
+                            <i class="bi bi-journal-bookmark-fill text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-warna-tema mb-1">Program Tahfidz</h3>
+                        <p class="text-sm font-semibold text-gray-900 mb-3">(Khusus Santri Putri)</p>
+                        <p class="text-gray-600 text-sm">
+                            Program akselerasi khusus bagi santri putri yang berfokus menyelesaikan <strong>hafalan 30 juz</strong> dengan kualitas <em>mutqin</em>.
+                        </p>
+                    </div>
+                    <div class="mt-4">
+                        <span class="inline-flex items-center px-3 py-1 text-xs font-medium bg-green-100 text-warna-tema rounded-full">
+                            <i class="bi bi-star-fill mr-1"></i> Program Khusus
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+				<!-- Tombol Kurikulum Selengkapnya -->
+				<div class="mt-16 text-center">
+					<a href="kurikulum.html" class="inline-flex items-center justify-center px-10 py-4 border-2 border-white text-lg font-bold rounded-full text-warna-tema bg-white hover:bg-gray-100 transition duration-300 shadow-2xl transform hover:translate-y-0.5">
+						<i class="bi bi-arrow-right-circle-fill mr-2"></i>
+						Kurikulum Selengkapnya
+					</a>
+				</div>
+
+            <!-- Bagian 4.2: Kegiatan Penunjang (Baru) -->
+            <div class="mt-16 text-center">
+                <h3 class="mt-2 text-2xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-3xl">
+                    Kegiatan Penunjang (Ekstra & Keterampilan)
+                </h3>
+                <p class="mt-3 max-w-2xl mx-auto text-lg text-gray-500">
+                    Kegiatan ekstra, melatih kemandirian dan keterampilan hidup, serta memperdalam ilmu agama melalui kajian intensif.
+                </p>
+            </div>
+
+            <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                
+                <!-- Kegiatan 1: Keterampilan Fisik -->
+                <div class="p-6 bg-white rounded-xl shadow-lg border-l-4 border-warna-tema">
+                    <div class="flex items-center space-x-4">
+                        <i class="bi bi-trophy-fill text-3xl text-warna-tema"></i>
+                        <h4 class="text-xl font-bold text-gray-900">Keterampilan Fisik</h4>
+                    </div>
+                    <ul class="mt-3 space-y-2 text-gray-600 text-sm list-disc pl-5">
+                        <li>Beladiri</li>
+                    </ul>
+                </div>
+
+                <!-- Kegiatan 2: Keterampilan Teknis -->
+                <div class="p-6 bg-white rounded-xl shadow-lg border-l-4 border-warna-tema">
+                    <div class="flex items-center space-x-4">
+                        <i class="bi bi-tools text-3xl text-warna-tema"></i>
+                        <h4 class="text-xl font-bold text-gray-900">Keterampilan Teknis</h4>
+                    </div>
+                    <ul class="mt-3 space-y-2 text-gray-600 text-sm list-disc pl-5">
+                        <li>Komputer (Dasar)</li>
+                        <li>Otomotif (Dasar)</li>
+                        <li>Tataboga</li>
+                        <li>Menjahit</li>
+                    </ul>
+                </div>
+
+                <!-- Kegiatan 3: Kajian Intensif -->
+                <div class="p-6 bg-white rounded-xl shadow-lg border-l-4 border-warna-tema">
+                    <div class="flex items-center space-x-4">
+                        <i class="bi bi-book-half text-3xl text-warna-tema"></i>
+                        <h4 class="text-xl font-bold text-gray-900">Kajian Ilmu Agama</h4>
+                    </div>
+                    <ul class="mt-3 space-y-2 text-gray-600 text-sm list-disc pl-5">
+                        <li>Kajian Kitab Bersama Asatidz (Intensif)</li>
+                    </ul>
+                </div>
+                
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- 5. Fasilitas -->
+    <section id="fasilitas" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center mb-12">
+                <h2 class="text-base text-warna-tema font-semibold tracking-wide uppercase">Sarana dan Prasarana</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Fasilitas Pendukung Pembelajaran
+                </p>
+            </div>
+            
+            <!-- Daftar Fasilitas dengan Ikon dan Grid Responsif. Di layar besar (lg), menggunakan 3 kolom -->
+            <dl class="mt-10 space-y-10 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-x-8 md:gap-y-10">
+                
+                <!-- Fasilitas 1: Masjid -->
+                <div class="relative p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <dt>
+                        <div class="absolute flex items-center justify-center h-12 w-12 rounded-full bg-warna-tema text-white shadow-md">
+                            <!-- IKON BARU: Bulan Bintang -->
+                            <i class="bi bi-moon-stars text-xl"></i> 
+                        </div>
+                        <p class="ml-16 text-lg leading-6 font-medium text-gray-900">Masjid & Mushola Putri</p>
+                    </dt>
+                    <dd class="mt-2 ml-16 text-base text-gray-500">
+                        Pusat ibadah harian, tempat dars santri, dan kajian umum. Dilengkapi mushola terpisah yang nyaman untuk santri putri.
+                    </dd>
+                </div>
+
+                <!-- Fasilitas 2: Asrama -->
+                <div class="relative p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <dt>
+                        <div class="absolute flex items-center justify-center h-12 w-12 rounded-full bg-warna-tema text-white shadow-md">
+                            <i class="bi bi-house-fill text-xl"></i>
+                        </div>
+                        <p class="ml-16 text-lg leading-6 font-medium text-gray-900">Asrama Santri</p>
+                    </dt>
+                    <dd class="mt-2 ml-16 text-base text-gray-500">
+                        Hunian santri yang bersih, aman, dan nyaman, berfungsi sebagai pusat pembinaan akhlak dan kemandirian 24 jam.
+                    </dd>
+                </div>
+                
+                <!-- Fasilitas 3: Koperasi -->
+                <div class="relative p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <dt>
+                        <div class="absolute flex items-center justify-center h-12 w-12 rounded-full bg-warna-tema text-white shadow-md">
+                            <i class="bi bi-shop-window text-xl"></i>
+                        </div>
+                        <p class="ml-16 text-lg leading-6 font-medium text-gray-900">Koperasi Santri</p>
+                    </dt>
+                    <dd class="mt-2 ml-16 text-base text-gray-500">
+                        Menyediakan kebutuhan dasar santri (alat tulis, perlengkapan mandi, makanan ringan) dengan harga terjangkau.
+                    </dd>
+                </div>
+                
+                <!-- Fasilitas 4: Air Bersih -->
+                <div class="relative p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <dt>
+                        <div class="absolute flex items-center justify-center h-12 w-12 rounded-full bg-warna-tema text-white shadow-md">
+                            <i class="bi bi-droplet-fill text-xl"></i> 
+                        </div>
+                        <p class="ml-16 text-lg leading-6 font-medium text-gray-900">Air Bersih & Sanitasi</p>
+                    </dt>
+                    <dd class="mt-2 ml-16 text-base text-gray-500">
+                        Ketersediaan air bersih dan layak konsumsi sepanjang waktu, menjamin kesehatan dan kebutuhan sanitasi santri.
+                    </dd>
+                </div>
+                
+                <!-- Fasilitas 5: Gedung Terpisah -->
+                <div class="relative p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <dt>
+                        <div class="absolute flex items-center justify-center h-12 w-12 rounded-full bg-warna-tema text-white shadow-md">
+                            <i class="bi bi-layers-fill text-xl"></i> 
+                        </div>
+                        <p class="ml-16 text-lg leading-6 font-medium text-gray-900">Gedung Terpisah</p>
+                    </dt>
+                    <dd class="mt-2 ml-16 text-base text-gray-500">
+                        Akses dan hunian santri putra dan putri dipisahkan (komplek terpisah) untuk menjaga iklim syar'i pendidikan.
+                    </dd>
+                </div>
+                
+            </dl>
+        </div>
+    </section>
+
+    <!-- 6. Call to Action / PPDB (Penerimaan Santri Baru) -->
+    <section id="ppdb" class="bg-warna-tema py-20 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-4xl font-extrabold text-white sm:text-5xl">
+                    Pendaftaran Santri Baru
+                </h2>
+                <p class="mt-4 text-xl text-green-100">
+                    Daftarkan putra/putri Anda sekarang. Kuota terbatas.
+                </p>
+                <div class="mt-8 flex justify-center">
+                    <!-- Tombol Daftar Sekarang (PSB) -->
+                    <a href="psb.html" class="inline-flex items-center justify-center px-10 py-4 border-2 border-white text-lg font-bold rounded-full text-warna-tema bg-white hover:bg-gray-100 transition duration-300 shadow-2xl transform hover:translate-y-0.5">
+                        <i class="bi bi-arrow-right-circle-fill mr-2"></i>
+                        Daftar Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 7. Informasi (NEW SECTION) -->
+    <section id="informasi" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center mb-12">
+                <h2 class="text-base text-warna-tema font-semibold tracking-wide uppercase">Kontak dan Lokasi</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Kirim Pesan atau Kunjungi Kami
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Kolom Kanan: Embed Maps -->
+                <div class="rounded-xl shadow-2xl overflow-hidden">
+                    <h3 class="text-2xl font-bold text-warna-tema p-4 bg-gray-100 flex items-center">
+                        <i class="bi bi-geo-alt-fill mr-3"></i> Lokasi Ponpes 
+                    </h3>
+                    <!-- LINK MAPS BARU DARI USER -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7909.486435638571!2d109.35257!3d-7.602899!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6546736447d211%3A0x54621d2efddc2451!2sMa&#39;had%20Al-Ittiba&#39;%20Sumpiuh!5e0!3m2!1sen!2sid!v4759896435711!5m2!1sen!5sid" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Peta Lokasi Ma'had Al-Ittiba' Sumpiuh"
+                        class="w-full h-full min-h-[300px]">
+                    </iframe>
+                    <div class="p-4 bg-gray-50 text-center text-sm text-gray-600">
+                        Lokasi resmi **Ma'had Al-Ittiba' Sumpiuh** di Google Maps.
+                    </div>
+                </div>				
+				
+                <!-- Kolom Kiri: Form Pesan (Mailto) -->
+                <div class="rounded-xl shadow-2xl p-6 sm:p-8 bg-white border border-gray-100">
+                    <h3 class="text-2xl font-bold text-warna-tema mb-6 flex items-center">
+                        <i class="bi bi-envelope-fill mr-3"></i> Kirim Pesan Cepat
+                    </h3>
+                    <form id="contact-form" class="space-y-4">
+                        <div>
+                            <label for="sender-name" class="block text-sm font-medium text-gray-700">Nama Anda</label>
+                            <input type="text" id="sender-name" name="sender-name" required class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm p-3 focus:border-warna-tema focus:ring-warna-tema">
+                        </div>
+                        <div>
+                            <label for="sender-email" class="block text-sm font-medium text-gray-700">Email Anda</label>
+                            <input type="email" id="sender-email" name="sender-email" required class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm p-3 focus:border-warna-tema focus:ring-warna-tema">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700">Subjek</label>
+                            <input type="text" id="subject" name="subject" required class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm p-3 focus:border-warna-tema focus:ring-warna-tema">
+                        </div>
+                        <div>
+                            <label for="message-body" class="block text-sm font-medium text-gray-700">Pesan</label>
+                            <textarea id="message-body" name="message-body" rows="4" required class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm p-3 focus:border-warna-tema focus:ring-warna-tema"></textarea>
+                        </div>
+                        <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-sm text-white bg-warna-tema hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-warna-tema transition duration-150">
+                            Kirim Pesan via Email
+                            <i class="bi bi-send-fill ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer class="bg-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 overflow-hidden sm:px-6 lg:px-8">
+            <!-- Navigasi Footer -->
+            <nav class="-mx-5 -my-2 flex flex-wrap justify-center space-x-6" aria-label="Footer">
+                <a href="#" class="text-base text-gray-400 hover:text-white transition duration-150">Beranda</a>
+                <a href="#profil" class="text-base text-gray-400 hover:text-white transition duration-150">Tentang Kami</a>
+                <a href="#pendidikan" class="text-base text-gray-400 hover:text-white transition duration-150">Kurikulum</a>
+                <a href="#informasi" class="text-base text-gray-400 hover:text-white transition duration-150">Hubungi Kami</a>
+                <a href="donasi.html" class="text-base text-gray-400 hover:text-white transition duration-150">Donasi</a>
+            </nav>
+            
+            <!-- Teks Hak Cipta Dinamis & Link (Ikon Sosmed telah dihapus) -->
+            <p class="mt-8 text-center text-sm text-gray-400">
+                &copy; <span id="current-year"></span> Ponpes Al-Ittiba' Sumpiuh. Website oleh 
+                <a href="https://aiprojek01.my.id" target="_blank" class="text-sm text-gray-400 hover:text-warna-tema font-medium transition duration-150">
+                    AI Projek.
+                </a>
+            </p>
         </div>
     </footer>
+    
+    <!-- Custom Modal Structure (Digunakan untuk menggantikan alert/confirm bawaan browser) -->
+    <div id="custom-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[100] hidden flex items-center justify-center p-4" aria-modal="true" role="dialog">
+        <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-sm transform transition-all duration-300 scale-95 opacity-0">
+            <h4 id="modal-title" class="text-xl font-bold mb-3 text-warna-tema"></h4>
+            <p id="modal-message" class="text-gray-700 mb-4"></p>
+            <button id="modal-close-button" class="w-full py-2 bg-warna-tema text-white rounded-lg hover:bg-green-700 transition duration-150">Tutup</button>
+        </div>
+    </div>
 
-    <!-- Bootstrap JS Bundle (Popper included) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- JavaScript untuk Mobile Menu, Smooth Scroll, Tabbed Content, Dynamic Year, dan Form Mailto -->
     <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-        
-        // New script for auto-collapse navbar
-        document.addEventListener('DOMContentLoaded', () => {
-            const navbarCollapse = document.getElementById('navbarNav');
-            const navbarToggler = document.querySelector('.navbar-toggler');
-            if (navbarCollapse) {
-                const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
-                    toggle: false
-                });
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Mobile Menu & Smooth Scroll Logic ---
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuButton = document.getElementById('mobile-menu-button');
+            const closeButton = document.getElementById('close-menu-button');
+            const allInternalLinks = document.querySelectorAll('a[href^="#"]');
 
-                // Auto collapse when a nav-link is clicked
-                document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
-                    link.addEventListener('click', () => {
-                        if (navbarCollapse.classList.contains('show')) {
-                            bsCollapse.hide();
+            const toggleMenu = () => {
+                mobileMenu.classList.toggle('hidden');
+                const isExpanded = menuButton.getAttribute('aria-expanded') === 'true' || false;
+                menuButton.setAttribute('aria-expanded', !isExpanded);
+            };
+
+            menuButton.addEventListener('click', toggleMenu);
+            closeButton.addEventListener('click', toggleMenu);
+
+            allInternalLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const hash = this.getAttribute('href');
+                    
+                    if (hash && hash.length > 1) {
+                        e.preventDefault(); 
+                        const targetElement = document.querySelector(hash);
+
+                        if (targetElement) {
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+
+                            if (!mobileMenu.classList.contains('hidden')) {
+                                toggleMenu();
+                            }
                         }
-                    });
-                });
-
-                // Auto collapse when clicking outside the navbar
-                document.addEventListener('click', (event) => {
-                    const isClickInsideNavbar = navbarCollapse.contains(event.target);
-                    const isClickOnToggler = navbarToggler.contains(event.target);
-
-                    if (!isClickInsideNavbar && !isClickOnToggler) {
-                        if (navbarCollapse.classList.contains('show')) {
-                            bsCollapse.hide();
-                        }
+                    } else if (hash === '#') {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
                     }
                 });
+            });
+
+            // --- Tabbed Content Logic dengan Animasi Fade ---
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const TRANSITION_DURATION = 300; // Milidetik, harus sesuai dengan transition: opacity 0.3s di CSS
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const targetId = button.getAttribute('data-tab-target');
+                    const newContent = document.getElementById(targetId);
+                    const currentActiveContent = document.querySelector('.tab-content.show');
+
+                    // 1. Cek apakah tab yang sama diklik
+                    if (currentActiveContent && currentActiveContent.id === targetId) {
+                        return; // Tidak melakukan apa-apa jika tab yang aktif diklik lagi
+                    }
+
+                    // Deactivate all buttons
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('border-warna-tema', 'text-warna-tema', 'font-bold');
+                        btn.classList.add('border-transparent', 'text-gray-500', 'hover:border-gray-300', 'hover:text-gray-700', 'font-semibold');
+                    });
+                    
+                    // Activate the clicked button
+                    button.classList.add('border-warna-tema', 'text-warna-tema', 'font-bold');
+                    button.classList.remove('border-transparent', 'text-gray-500', 'hover:border-gray-300', 'hover:text-gray-700', 'font-semibold');
+
+                    // 2. Fade Out Konten Lama
+                    if (currentActiveContent) {
+                        currentActiveContent.classList.remove('show');
+                        
+                        // Setelah transisi fade-out selesai
+                        setTimeout(() => {
+                            currentActiveContent.classList.add('hidden'); // Sembunyikan sepenuhnya
+                            
+                            // 3. Tampilkan Konten Baru (di dalam timeout agar menunggu fade out)
+                            newContent.classList.remove('hidden');
+                            
+                            // Paksa reflow (re-render) agar browser mengenali opacity: 0 sebelum transisi
+                            void newContent.offsetHeight; 
+
+                            // 4. Fade In Konten Baru
+                            newContent.classList.add('show');
+                        }, TRANSITION_DURATION);
+
+                    } else {
+                        // Jika tidak ada konten aktif (kasus loading pertama kali), langsung tampilkan
+                        newContent.classList.remove('hidden');
+                        void newContent.offsetHeight;
+                        newContent.classList.add('show');
+                    }
+                });
+            });
+            
+            // Inisiasi: Pastikan tab pertama aktif dan tampil saat dimuat
+            if (tabButtons.length > 0) {
+                // Untuk mencegah inisiasi yang memicu efek transisi, kita lakukan penataan awal
+                document.getElementById('about').classList.add('show');
+                tabButtons[0].classList.add('border-warna-tema', 'text-warna-tema', 'font-bold');
+                tabButtons[0].classList.remove('border-transparent', 'text-gray-500', 'hover:border-gray-300', 'hover:text-gray-700', 'font-semibold');
             }
-        });        
 
-        // WhatsApp Form Logic
-        document.getElementById('whatsappForm').addEventListener('submit', function(event) {
-            event.preventDefault(); // Prevent default form submission
 
-            const nama = document.getElementById('nama').value;
-            const email = document.getElementById('email').value;
-            const subject = document.getElementById('subject').value; // Get subject value
-            const pesan = document.getElementById('pesan').value;
+            // --- Custom Modal Logic (for avoiding alert/confirm) ---
+            const modal = document.getElementById('custom-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalMessage = document.getElementById('modal-message');
+            const modalCloseButton = document.getElementById('modal-close-button');
+            const modalContent = modal.querySelector('div');
 
-            // Phone number for WhatsApp (replace with actual number)
-            const phoneNumber = '6281225879494'; // Example: +62 812-3456-7890 (Indonesia)
+            const showModal = (title, message) => {
+                modalTitle.textContent = title;
+                modalMessage.textContent = message;
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    // Animasi masuk
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                    modalContent.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            };
 
-            let whatsappMessage = `Bismillah. Assalamualaikum. Saya ${nama}`;
-            if (email) {
-                whatsappMessage += ` (${email})`;
-            }
-            whatsappMessage += ` dengan subjek: ${subject}. Pesan saya: ${pesan}`; // Include subject in message
+            const hideModal = () => {
+                // Animasi keluar
+                modalContent.classList.remove('scale-100', 'opacity-100');
+                modalContent.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            };
 
-            // Encode the message for URL
-            const encodedMessage = encodeURIComponent(whatsappMessage);
-
-            // Construct WhatsApp URL
-            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
-
-            // Open WhatsApp in a new tab
-            window.open(whatsappUrl, '_blank');
-
-            // Optional: Clear form after submission
-            this.reset();
-        });
-
-        // Animation on scroll
-        const animateElements = document.querySelectorAll('.animate-on-scroll');
-
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target); // Stop observing once animated
+            modalCloseButton.addEventListener('click', hideModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    hideModal();
                 }
             });
-        }, {
-            threshold: 0.2 // Trigger when 20% of the element is visible
-        });
 
-        animateElements.forEach(element => {
-            observer.observe(element);
-        });
 
-        // Toggle "Baca Selengkapnya" content
-        document.getElementById('toggleAboutButton').addEventListener('click', function() {
-            const moreContent = document.getElementById('moreAboutContent');
-            const button = this;
-            if (moreContent.classList.contains('show')) {
-                moreContent.classList.remove('show');
-                button.innerHTML = 'Baca Selengkapnya <i class="bi bi-arrow-right"></i>';
-            } else {
-                moreContent.classList.add('show');
-                button.innerHTML = 'Sembunyikan <i class="bi bi-arrow-up"></i>';
+            // --- Contact Form (Mailto) Logic ---
+            const contactForm = document.getElementById('contact-form');
+            const targetEmail = 'aiprojek01@gmail.com';
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    const senderName = document.getElementById('sender-name').value.trim();
+                    const senderEmail = document.getElementById('sender-email').value.trim();
+                    const subject = document.getElementById('subject').value.trim();
+                    const body = document.getElementById('message-body').value.trim();
+
+                    if (!senderName || !senderEmail || !subject || !body) {
+                        showModal("Kesalahan Formulir", "Harap isi semua kolom formulir kontak.");
+                        return;
+                    }
+
+                    const emailSubject = encodeURIComponent(`[Dari Website Al-Ittiba'] ${subject}`);
+                    // Memasukkan nama dan email pengirim di awal badan email
+                    const emailBody = encodeURIComponent(`Nama Pengirim: ${senderName}\nEmail Pengirim: ${senderEmail}\n\nPesan:\n${body}`);
+
+                    const mailtoLink = `mailto:${targetEmail}?subject=${emailSubject}&body=${emailBody}`;
+
+                    // Membuka klien email. 
+                    window.location.href = mailtoLink;
+
+                    // Tampilkan konfirmasi dan reset formulir
+                    showModal("Siap!", "Pesan Anda telah disiapkan. Klien email Anda akan terbuka untuk proses pengiriman.");
+                    
+                    // Reset formulir setelah membuka mailto
+                    contactForm.reset();
+                });
+            }
+
+
+            // --- Footer Dynamic Year Logic ---
+            // Mengisi tahun saat ini secara otomatis di footer
+            const currentYearSpan = document.getElementById('current-year');
+            if (currentYearSpan) {
+                currentYearSpan.textContent = new Date().getFullYear();
             }
         });
-        
-        // Update current year in footer
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
     </script>
 </body>
 </html>
