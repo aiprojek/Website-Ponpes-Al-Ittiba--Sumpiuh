@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Foto & Video - Ponpes Al-Ittiba' Sumpiuh</title>
+    
+    <!-- === META TAGS SEO FRIENDLY BARU DAN LENGKAP === -->
+    
+    <!-- 1. Deskripsi & Kata Kunci Standar -->
+    <meta name="description" content="Lihat kegiatan sehari-hari, fasilitas, dan dokumentasi acara besar Ponpes Al-Ittiba' dalam Galeri Foto & Video kami.">
+    <meta name="keywords" content="galeri pesantren, foto kegiatan santri, fasilitas pondok, dokumentasi acara islami">
+    <meta name="author" content="Ponpes Al-Ittiba'">
+    <meta name="robots" content="index, follow">
+
+    <!-- 2. Canonical Tag (PENTING: Ganti URL dengan yang sebenarnya) -->
+    <link rel="canonical" href="https://alittiba-sumpiuh.pages.dev/kurikulum.html">
+    
+    <!-- 3. Open Graph (Untuk Media Sosial Sharing seperti FB, WhatsApp) -->
+    <meta property="og:title" content="Galeri Foto & Video - Ponpes Al-Ittiba' Sumpiuh">
+    <meta property="og:description" content="Lihat kegiatan sehari-hari, fasilitas, dan dokumentasi acara besar Ponpes Al-Ittiba' dalam Galeri Foto & Video kami.">
+    <meta property="og:type" content="website">
+    <!-- Ganti URL ini dengan URL halaman kurikulum yang sebenarnya -->
+    <meta property="og:url" content="https://alittiba-sumpiuh.pages.dev/kurikulum.html"> 
+    <!-- Ganti dengan URL gambar logo/banner terbaik Anda -->
+    <meta property="og:image" content="img/cover.jpg">
+
+    <!-- 4. Twitter Card (Untuk Twitter) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Galeri Foto & Video - Ponpes Al-Ittiba' Sumpiuh">
+    <meta name="twitter:description" content="Lihat kegiatan sehari-hari, fasilitas, dan dokumentasi acara besar Ponpes Al-Ittiba' dalam Galeri Foto & Video kami.">
+    <!-- Ganti dengan URL gambar logo/banner terbaik Anda -->
+    <meta name="twitter:image" content="img/cover.jpg">
+
+    <!-- Memuat Tailwind CSS melalui CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <style>
+        /* Definisi Warna Tema Kustom (Hijau Kalem) */
+        :root {
+            --warna-utama: #6AA84F; /* Hijau yang lembut dan teduh */
+            --warna-aksen: #4A7C39; /* Hijau yang lebih gelap */
+        }
+        .bg-warna-utama { 
+            background-color: var(--warna-utama);
+        }
+        .text-warna-utama { 
+            color: var(--warna-utama);
+        }
+        
+        /* Menggunakan Font Inter (Tailwind default) */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .galeri-item {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            /* Menggunakan rasio 4:3 untuk konten */
+            padding-top: 75%; /* 3 / 4 * 100% = 75% (Rasio 4:3) */
+            height: 0;
+        }
+
+        .galeri-item-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .galeri-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Container Gambar (Placeholder) */
+        .img-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 0.75rem 0.75rem 0 0; /* rounded-t-xl */
+        }
+
+        /* Gambar Blur (Untuk Background) */
+        .img-container::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            /* Mengambil URL gambar dari atribut data-bg */
+            background-image: var(--bg-image); 
+            background-size: cover;
+            background-position: center;
+            filter: blur(8px); /* Efek blur */
+            z-index: 10;
+        }
+
+        /* Gambar Utama (Jelas) */
+        .img-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Menampilkan gambar penuh dalam container */
+            position: relative;
+            z-index: 20;
+            background-color: rgba(0, 0, 0, 0.5); /* Latar belakang gelap jika gambar tidak memenuhi */
+            transition: opacity 0.3s ease;
+        }
+
+
+        /* Modal (Lampu Box) Style */
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+        }
+        .modal-content-container {
+            max-width: 90%;
+            max-height: 90vh;
+        }
+        .modal-image {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+
+    <!-- Header & Navigation (Minimalis) -->
+    <header class="shadow-lg sticky top-0 bg-white z-50 rounded-b-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex justify-start">
+                    <a href="index.html" class="text-2xl font-extrabold text-warna-utama tracking-wider hover:opacity-80 transition duration-150 flex items-center">
+                        <i class="bi bi-arrow-left-circle-fill mr-3"></i> Beranda
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Hero Galeri (Judul Utama) -->
+    <section id="hero-galeri" class="pt-20 pb-12 sm:pb-16 rounded-b-xl shadow-inner mb-12" style="background-color: var(--warna-utama);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+                Galeri Pesantren
+            </h1>
+            <p class="mt-4 max-w-3xl mx-auto text-xl text-green-100">
+                Dokumentasi Dari Waktu ke Waktu dan Dari Sudut ke Sudut Pondok Pesantren Al-Ittiba'.
+            </p>
+        </div>
+    </section>
+
+    <!-- 2. Konten Galeri Foto (Grid Adaptif) -->
+    <section id="galeri-foto" class="py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Jendela Aktivitas Santri
+                </p>
+                <p class="mt-4 text-gray-600">Jelajahi momen-momen dari tumbuh kembangnya kami.</p>
+            </div>
+
+            <!-- Kontainer Grid Galeri -->
+            <div id="gallery-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                
+                <!-- Placeholder Item 1 -->
+                <div class="bg-white rounded-xl shadow-lg galeri-item" 
+                    data-src="https://placehold.co/800x600/6AA84F/FFFFFF?text=Masjid+Al+Furqon" 
+                    data-caption="Santri sedang mengikuti kajian kitab di Masjid Pesantren.">
+                    <div class="galeri-item-content">
+                        <div class="img-container" style="--bg-image: url('https://placehold.co/800x600/6AA84F/FFFFFF?text=Masjid+Al+Furqon');">
+                            <img class="img-placeholder" 
+                                src="https://placehold.co/800x600/6AA84F/FFFFFF?text=Masjid+Al+Furqon" 
+                                onerror="this.src='https://placehold.co/600x400/93C47D/FFFFFF?text=Error'" 
+                                alt="Foto kegiatan belajar santri">
+                        </div>
+                        <div class="p-4 relative z-30 bg-white">
+                            <p class="text-sm font-semibold text-warna-utama">Masjid Al Furqon</p>
+                            <p class="text-xs text-gray-500">Masjid utama & asrama santri putra.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Placeholder Item 2 -->
+                <div class="bg-white rounded-xl shadow-lg galeri-item" 
+                    data-src="img/gedung-mi-putra.jpg" 
+                    data-caption="Gedung MI Putra. Terletak di selatan Masjid Al Furqon">
+                    <div class="galeri-item-content">
+                        <div class="img-container" style="--bg-image: url('img/gedung-mi-putra.jpg');">
+                            <img class="img-placeholder" 
+                                src="img/gedung-mi-putra.jpg" 
+                                onerror="this.src='https://placehold.co/600x400/93C47D/FFFFFF?text=Error'" 
+                                alt="Gedung MI Putra">
+                        </div>
+                        <div class="p-4 relative z-30 bg-white">
+                            <p class="text-sm font-semibold text-warna-utama">Gedung MI Putra</p>
+                            <p class="text-xs text-gray-500">Terletak di selatan Masjid Al Furqon.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Placeholder Item 3 -->
+                <div class="bg-white rounded-xl shadow-lg galeri-item" 
+                    data-src="https://placehold.co/800x600/B6D7A8/4A7C39?text=Gedung+MI+Putri" 
+                    data-caption="Kegiatan riyadhoh (olahraga) bersama di lapangan pesantren.">
+                    <div class="galeri-item-content">
+                        <div class="img-container" style="--bg-image: url('https://placehold.co/800x600/B6D7A8/4A7C39?text=Gedung+MI+Putri');">
+                            <img class="img-placeholder" 
+                                src="https://placehold.co/800x600/B6D7A8/4A7C39?text=Gedung+MI+Putri" 
+                                onerror="this.src='https://placehold.co/600x400/93C47D/FFFFFF?text=Error'" 
+                                alt="Foto kegiatan olahraga santri">
+                        </div>
+                        <div class="p-4 relative z-30 bg-white">
+                            <p class="text-sm font-semibold text-warna-utama">Gedung MI Putri</p>
+                            <p class="text-xs text-gray-500">Terletak di komplek kapling ponpes.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Placeholder Item 4 -->
+                <div class="bg-white rounded-xl shadow-lg galeri-item" 
+                    data-src="https://placehold.co/700x1000/38761D/FFFFFF?text=Gedung+Putri" 
+                    data-caption="Upacara peringatan hari besar nasional di lingkungan pesantren.">
+                    <div class="galeri-item-content">
+                        <div class="img-container" style="--bg-image: url('https://placehold.co/700x1000/38761D/FFFFFF?text=Gedung+Putri');">
+                            <img class="img-placeholder" 
+                                src="https://placehold.co/700x1000/38761D/FFFFFF?text=Gedung+Putri" 
+                                onerror="this.src='https://placehold.co/600x400/93C47D/FFFFFF?text=Error'" 
+                                alt="Foto upacara pesantren">
+                        </div>
+                        <div class="p-4 relative z-30 bg-white">
+                            <p class="text-sm font-semibold text-warna-utama">Gedung Putri</p>
+                            <p class="text-xs text-gray-500">Terletak di utara Masjid Al Furqon dengan dinding pemisah.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Placeholder Item 5 -->
+                <div class="bg-white rounded-xl shadow-lg galeri-item" 
+                    data-src="https://placehold.co/800x600/93C47D/4A7C39?text=Mushola+Lin+Nissa" 
+                    data-caption="Makan bersama santri di ruang makan, menumbuhkan kebersamaan.">
+                    <div class="galeri-item-content">
+                        <div class="img-container" style="--bg-image: url('https://placehold.co/800x600/93C47D/4A7C39?text=Mushola+Lin+Nissa');">
+                            <img class="img-placeholder" 
+                                src="https://placehold.co/800x600/93C47D/4A7C39?text=Mushola+Lin+Nissa" 
+                                onerror="this.src='https://placehold.co/600x400/93C47D/FFFFFF?text=Error'" 
+                                alt="Foto makan bersama santri">
+                        </div>
+                        <div class="p-4 relative z-30 bg-white">
+                            <p class="text-sm font-semibold text-warna-utama">Mushola Lin Nissa'</p>
+                            <p class="text-xs text-gray-500">Mushola di gedung putri.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Placeholder Item 6 -->
+                <div class="bg-white rounded-xl shadow-lg galeri-item" 
+                    data-src="https://placehold.co/800x600/6AA84F/FFFFFF?text=Asrama+Putri" 
+                    data-caption="Kegiatan 'Jum'at Bersih' gotong royong membersihkan lingkungan pondok.">
+                    <div class="galeri-item-content">
+                        <div class="img-container" style="--bg-image: url('https://placehold.co/800x600/6AA84F/FFFFFF?text=Asrama+Putri');">
+                            <img class="img-placeholder" 
+                                src="https://placehold.co/800x600/6AA84F/FFFFFF?text=Asrama+Putri" 
+                                onerror="this.src='https://placehold.co/600x400/93C47D/FFFFFF?text=Error'" 
+                                alt="Foto kegiatan bersih-bersih santri">
+                        </div>
+                        <div class="p-4 relative z-30 bg-white">
+                            <p class="text-sm font-semibold text-warna-utama">Asrama Putri</p>
+                            <p class="text-xs text-gray-500">Ruang Asrama sekaligus belajar santri putri.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Placeholder Item 7 -->
+                <div class="bg-white rounded-xl shadow-lg galeri-item" 
+                    data-src="img/maqshof-salman.jpg" 
+                    data-caption="Maqshof Salman. Tempat santri putra membeli kebutuhannya.">
+                    <div class="galeri-item-content">
+                        <div class="img-container" style="--bg-image: url('img/maqshof-salman.jpg');">
+                            <img class="img-placeholder" 
+                                src="img/maqshof-salman.jpg" 
+                                onerror="this.src='https://placehold.co/600x400/93C47D/FFFFFF?text=Error'" 
+                                alt="Maqshof Salman">
+                        </div>
+                        <div class="p-4 relative z-30 bg-white">
+                            <p class="text-sm font-semibold text-warna-utama">Maqshof Salman.</p>
+                            <p class="text-xs text-gray-500">Tempat santri putra membeli kebutuhannya.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Placeholder Item 8 -->
+                <div class="bg-white rounded-xl shadow-lg galeri-item" 
+                    data-src="https://placehold.co/800x600/38761D/FFFFFF?text=Maqshof+Sakinah" 
+                    data-caption="Pertemuan rutin wali santri dengan pengurus pondok.">
+                    <div class="galeri-item-content">
+                        <div class="img-container" style="--bg-image: url('https://placehold.co/800x600/38761D/FFFFFF?text=Maqshof+Sakinah');">
+                            <img class="img-placeholder" 
+                                src="https://placehold.co/800x600/38761D/FFFFFF?text=Maqshof+Sakinah" 
+                                onerror="this.src='https://placehold.co/600x400/93C47D/FFFFFF?text=Error'" 
+                                alt="Foto pertemuan wali santri">
+                        </div>
+                        <div class="p-4 relative z-30 bg-white">
+                            <p class="text-sm font-semibold text-warna-utama">Maqshof Sakinah</p>
+                            <p class="text-xs text-gray-500">Tempat santri putri membeli kebutuhannya.</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div> <!-- Akhir Grid Galeri -->
+
+            <div class="text-center mt-12">
+                <!-- Tombol pop up video -->
+                <a target="_blank" href="https://archive.org/details/dokumentasimahadalittibasumpiuh" class="inline-flex items-center bg-white text-gray-800 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-200 transition duration-200">
+                    <i class="bi bi-youtube mr-2"></i> Video Dokumentasi
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. Modal (Lampu Box) untuk Menampilkan Gambar Besar -->
+    <div id="image-modal" class="fixed inset-0 hidden items-center justify-center modal-overlay transition-opacity duration-300" onclick="closeModal()">
+        <div class="modal-content-container relative p-4 rounded-lg" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="absolute top-3 right-5 text-white text-3xl font-bold opacity-70 hover:opacity-100 transition duration-200" title="Tutup">
+                &times;
+            </button>
+            <img id="modal-image" class="modal-image rounded-xl shadow-2xl" src="" alt="Gambar Galeri Besar">
+            <div id="modal-caption" class="mt-4 text-center text-white text-lg p-2 rounded-lg bg-black/50"></div>
+        </div>
+    </div>
+
+
+    <!-- 4. Footer -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-gray-700 pb-8 mb-8">
+                <!-- Kolom 1: Logo/Nama -->
+                <div>
+                    <h4 class="text-2xl font-extrabold text-warna-utama mb-3">Al-Ittiba'</h4>
+                    <p class="text-gray-400 text-sm">Pondok Pesantren Ahlussunnah Sumpiuh.</p>
+                </div>
+                <!-- Kolom 2: Kontak -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-warna-utama">Hubungi Kami</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <!-- Kontak WA di Footer -->
+                        <li><i class="bi bi-whatsapp mr-2"></i> WA: +6282322138665</li>
+                        <li><i class="bi bi-telephone-fill mr-2"></i> Telp: +6282326437384</li>
+                    </ul>
+                </div>
+                <!-- Kolom 3: Lokasi -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-warna-utama">Akses Cepat</h4>
+                    <p class="text-gray-400 text-sm mb-2">
+                        <i class="bi bi-geo-alt-fill mr-2"></i> 
+                        Sumpiuh, Banyumas, Jawa Tengah.
+                    </p>
+                    <a href="https://maps.app.goo.gl/G2mXkB1xeuqNuXjQ9" target="_blank" class="text-sm font-semibold text-white hover:text-warna-utama transition duration-150">
+                         Lihat Peta Lokasi Ponpes <i class="bi bi-arrow-right-short"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <p class="text-center text-sm text-gray-500">
+                &copy; <span id="current-year"></span> Ponpes Al-Ittiba' Sumpiuh. Website oleh 
+                <a href="https://aiprojek01.my.id" target="_blank" class="hover:text-warna-utama transition duration-150">
+                    AI Projek.
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk Galeri dan Modal -->
+    <script>
+        // Mendapatkan tahun saat ini untuk footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentYearSpan = document.getElementById('current-year');
+            if (currentYearSpan) {
+                currentYearSpan.textContent = new Date().getFullYear();
+            }
+
+            // Inisialisasi event listener untuk galeri
+            setupGalleryModal();
+        });
+
+        // --- Fungsi Modal Galeri (Lampu Box) ---
+
+        const modal = document.getElementById('image-modal');
+        const modalImage = document.getElementById('modal-image');
+        const modalCaption = document.getElementById('modal-caption');
+
+        function openModal(src, caption) {
+            modalImage.src = src;
+            modalCaption.textContent = caption;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Nonaktifkan scroll body
+        }
+
+        function closeModal() {
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            document.body.style.overflow = ''; // Aktifkan kembali scroll body
+        }
+
+        function setupGalleryModal() {
+            const galleryItems = document.querySelectorAll('.galeri-item');
+            
+            galleryItems.forEach(item => {
+                // Ambil div konten galeri
+                const contentDiv = item.querySelector('.galeri-item-content');
+                
+                // Tambahkan event listener untuk klik
+                // Klik harus dikenakan pada item utama (.galeri-item)
+                item.addEventListener('click', () => {
+                    const src = item.getAttribute('data-src');
+                    const caption = item.getAttribute('data-caption');
+                    openModal(src, caption);
+                });
+            });
+
+            // Tambahkan listener untuk tombol ESC
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('flex')) {
+                    closeModal();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
