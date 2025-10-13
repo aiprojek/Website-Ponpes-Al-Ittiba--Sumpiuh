@@ -3,345 +3,384 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Halaman donasi untuk Pondok Pesantren Tahfizhul Qur'an Al Ittiba'. Bantu kami dalam membangun fasilitas pendidikan yang lebih baik.">
-    <meta name="keywords" content="donasi, infaq, shodaqoh, Pondok, Pesantren, Al Ittiba', tahfizh, pendidikan Islam">
-    <meta name="author" content="Pondok Pesantren Tahfizhul Qur'an Al Ittiba'">
-  <link rel="icon" type="image/x-icon" href="img/favicon.png">
-    <meta name="og:image" content="img/logo.jpg">
-    <title>Donasi - Pondok Pesantren Tahfizhul Qur'an Al Ittiba'</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <!-- Bootstrap Icons CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- Google Fonts - Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Donasi - Bantu Pendidikan Santri Ponpes Al-Ittiba'</title>
+    
+    <!-- === META TAGS SEO FRIENDLY BARU DAN LENGKAP === -->
+    
+    <!-- 1. Deskripsi & Kata Kunci Standar -->
+    <meta name="description" content="Salurkan donasi terbaik Anda untuk pembangunan sarana, beasiswa santri yatim/dhuafa, dan operasional Ponpes Al-Ittiba'. Raih pahala jariyah abadi.">
+    <meta name="keywords" content="donasi pesantren, wakaf pondok, infaq santri, Al-Ittiba' Sumpiuh, sedekah jariyah, bantu yatim dhuafa">
+    <meta name="author" content="Ponpes Al-Ittiba'">
+
+    <!-- 2. Canonical Tag (PENTING: Ganti URL dengan yang sebenarnya) -->
+    <link rel="canonical" href="https://alittiba-sumpiuh.pages.dev/donasi.html">
+    
+    <!-- 3. Open Graph (Untuk Media Sosial Sharing seperti FB, WhatsApp) -->
+    <meta property="og:title" content="Donasi untuk Ponpes Al-Ittiba': Investasi Akhirat Anda">
+    <meta property="og:description" content="Setiap rupiah yang Anda sumbangkan adalah pahala jariyah untuk mencetak generasi penghafal Al-Qur'an. Salurkan donasi sekarang!">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alittiba-sumpiuh.pages.dev/donasi.html"> <!-- Ganti dengan URL halaman yang sebenarnya -->
+    <meta property="og:image" content="img/cover.jpg"> <!-- Gambar Pratinjau Saat Dibagikan -->
+
+    <!-- 4. Twitter Card (Untuk X / Twitter) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@namaakunx"> <!-- Ganti dengan akun X/Twitter resmi Anda jika ada -->
+    <meta name="twitter:creator" content="@namaakunx">
+    <meta name="twitter:title" content="Donasi Ponpes Al-Ittiba': Investasi Akhirat Anda">
+    <meta name="twitter:description" content="Setiap rupiah yang Anda sumbangkan adalah pahala jariyah untuk mencetak generasi penghafal Al-Qur'an. Salurkan donasi sekarang!">
+    <meta name="twitter:image" content="img/cover.jpg">
+    
+    <!-- === AKHIR META TAGS SEO === -->
+
+    <!-- Memuat Tailwind CSS melalui CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    
     <style>
-        html, body {
-            /* Mengatur seluruh halaman sebagai flex container vertikal */
-            height: 100%;
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', sans-serif;
-            background-color: #f8f9fa; 
-            color: #343a40;
-            display: flex;
-            flex-direction: column;
+        /* Definisi Warna Tema Kustom (Hijau Kalem) */
+        :root {
+            --hijau-kalem: #6AA84F; /* Hijau yang lembut dan teduh */
         }
-        .navbar {
-            background-color: #007bff !important; /* Primary blue */
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            flex-shrink: 0; /* Mencegah navbar menyusut */
+        .bg-warna-tema { 
+            background-color: var(--hijau-kalem);
         }
-        .navbar-brand, .nav-link {
-            color: #fff !important;
-            font-weight: 500;
+        .text-warna-tema { 
+            color: var(--hijau-kalem);
         }
-        .nav-link:hover {
-            color: #e2e6ea !important;
+        .border-warna-tema { 
+            border-color: var(--hijau-kalem);
         }
-        .navbar-toggler {
-            /* Mengatur warna border dan latar belakang tombol burger */
-            border-color: #f8f9fa !important;
-        }
-        .navbar-toggler-icon {
-            /* Mengubah warna ikon burger menjadi putih agar kontras dengan warna navbar biru */
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-        }
-        .donation-hero {
-            background: linear-gradient(rgba(0, 123, 255, 0.8), rgba(0, 123, 255, 0.9)), url('img/masjid-pogung-dalangan-Xjpz_U0PalY-unsplash.jpg') no-repeat center center;
-            background-size: cover;
-            color: #fff;
-            padding: 200px 0;
-            text-align: center;
-            border-bottom-left-radius: 50px;
-            border-bottom-right-radius: 50px;
-            animation: fadeIn 1.5s ease-out;
-            height:25%
-        }
-        .donation-hero h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            animation: slideInUp 1s ease-out;
-        }
-        .donation-hero p {
-            font-size: 1.25rem;
-            animation: fadeIn 2s ease-out;
-        }
-        .donation-info, .donation-methods, .donation-confirmation {
-            padding: 60px 0;
-            text-align: center;
-        }
-        .donation-info {
-            background-color: #ffffff;
-            border-bottom: 1px solid #dee2e6;
-        }
-        .donation-confirmation {
-            background-color: #f8f9fa;
-        }
-        .card {
-            border: none;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-            border-radius: 15px;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-        }
-        main {
-            /* Memastikan main content mengisi seluruh ruang yang tersisa */
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-        footer {
-            background-color: #343a40;
-            color: #fff;
-            padding: 40px 0;
-            text-align: center;
-            /* Menggunakan border-radius sesuai konsep awal */
-            border-top-left-radius: 50px;
-            border-top-right-radius: 50px;
-            flex-shrink: 0; /* Mencegah footer menyusut */
-        }
-        footer p {
-            margin-bottom: 0;
-        }
-        footer a {
-			color:white;
-			text-decoration:none
-		}
-        footer a:hover {
-			color:white;
-			text-decoration:underline;
-		}
         
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        /* Menggunakan Font Inter (Tailwind default) */
+        body {
+            font-family: 'Inter', sans-serif;
         }
-        @keyframes slideInUp {
-            from { transform: translateY(50px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
+
+        /* Gaya untuk Card Detail Bank yang Elegan */
+        .bank-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f7fcf9 100%);
+            border: 1px solid #e0e0e0;
         }
     </style>
 </head>
-<body>
+<body class="font-sans text-gray-800 bg-gray-50">
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">Ponpes Al Ittiba' Sumpiuh</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html#beranda">Beranda</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html#tentang">Tentang Kami</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html#jenjang">Jenjang Pendidikan</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="kurikulum.html">Kurikulum</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html#kontak">Kontak</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="gallery.html">Gallery</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="psb.html">PSB</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Donasi</a>
-                    </li>
-                </ul>
+    <!-- Header & Navigation (Minimalis untuk halaman donasi) -->
+    <header class="shadow-lg sticky top-0 bg-white z-50 rounded-b-lg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex justify-start">
+                    <a href="index.html" class="text-2xl font-extrabold text-warna-tema tracking-wider hover:opacity-80 transition duration-150 flex items-center">
+                        <i class="bi bi-arrow-left-circle-fill mr-3"></i> Beranda
+                    </a>
+                </div>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Donation Hero Section -->
-    <main>
-        <section class="donation-hero">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-10 mx-auto">
-                        <h1>Mari Berdonasi untuk Pendidikan Islam</h1>
-                        <p class="lead">Setiap donasi Anda adalah investasi berharga untuk masa depan generasi penerus.</p>
-                    </div>
-                </div>
+    <!-- 1. Hero Donasi (Call to Action Utama) -->
+    <section id="hero-donasi" class="bg-warna-tema py-24 sm:py-32 rounded-b-xl shadow-inner mb-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+                Jadikan Bekal Akhirat Anda Abadi
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-green-100">
+                Setiap rupiah yang Anda sumbangkan adalah investasi dalam pahala jariyah untuk mencetak generasi penghafal Al-Qur'an.
+            </p>
+            <div class="mt-8">
+                <a href="#cara-donasi" class="inline-flex items-center justify-center px-8 py-3 border-2 border-white text-lg font-bold rounded-full text-warna-tema bg-white hover:bg-gray-100 transition duration-300 shadow-2xl transform hover:translate-y-0.5">
+                    <i class="bi bi-heart-fill mr-2"></i> 
+                    Salurkan Donasi Sekarang
+                </a>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Donation Info Section -->
-        <section class="donation-info">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 mx-auto">
-                        <h2>Salurkan Donasi Anda</h2>
-                        <p class="mb-4">Dukungan Anda sangat berarti bagi kami. Donasi yang terkumpul akan digunakan untuk:</p>
-                        <ul class="list-unstyled d-flex flex-wrap justify-content-center">
-                            <li class="p-2 m-2 bg-light rounded shadow-sm flex-fill" style="min-width: 200px;">
-                                <i class="bi bi-book-half fs-3 text-primary mb-2"></i>
-                                <p class="fw-bold mb-0">Pengembangan Kurikulum</p>
-                            </li>
-                            <li class="p-2 m-2 bg-light rounded shadow-sm flex-fill" style="min-width: 200px;">
-                                <i class="bi bi-building-up fs-3 text-success mb-2"></i>
-                                <p class="fw-bold mb-0">Pembangunan Infrastruktur</p>
-                            </li>
-                            <li class="p-2 m-2 bg-light rounded shadow-sm flex-fill" style="min-width: 200px;">
-                                <i class="bi bi-person-heart fs-3 text-warning mb-2"></i>
-                                <p class="fw-bold mb-0">Beasiswa Santri</p>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+    <!-- 2. Kebutuhan Donasi (Why Donate) -->
+    <section id="kebutuhan" class="py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="lg:text-center">
+                <h2 class="text-base text-warna-tema font-semibold tracking-wide uppercase">Prioritas Kami</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Dana Anda Digunakan Untuk
+                </p>
             </div>
-        </section>
-        
-        <!-- Donation Methods Section -->
-        <section class="donation-methods">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 mx-auto">
-                        <h2>Metode Pembayaran</h2>
-                        <div class="row mt-4">
-                            <div class="col-md-6 mb-4">
-                                <div class="card h-100">
-                                    <div class="card-body">
-                                        <h5 class="card-title">Transfer Bank</h5>
-                                        <p class="card-text fw-bold">Bank BRI</p>
-                                        <p class="card-text">Nomor Rekening: <strong>2198-01-008020-50-6</strong></p>
-                                        <p class="card-text">Atas Nama: <strong>SLAMET PRASETIYA</strong></p><br/>
-                                        <p class="card-text fw-bold">Bank MANDIRI</p>
-                                        <p class="card-text">Nomor Rekening: <strong>139-00-1573491-0</strong></p>
-                                        <p class="card-text">Atas Nama: <strong>SLAMET PRASETIYA</strong></p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6 mb-4">
-                                <div class="card h-100">
-                                    <div class="card-body">
-                                        <h5 class="card-title">Layanan Pembayaran Digital</h5>
-                                        <p class="card-text fw-bold">QRIS</p>
-                                        <img src="https://placehold.co/200x200/5cb85c/ffffff?text=Kode+QRIS" alt="Kode QRIS" class="img-fluid mb-2 rounded" style="max-width: 200px;">
-                                        <p class="card-text">Scan kode QR di atas untuk berdonasi.</p>
-                                    </div>
-                                </div>
-                            </div>
+
+            <div class="mt-12 grid gap-8 sm:grid-cols-2">
+                
+                <!-- Kebutuhan 1: Pembangunan & Renovasi -->
+                <div class="p-6 bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-b-4 border-warna-tema">
+                    <div class="flex items-center space-x-4">
+                        <i class="bi bi-building-fill-add text-3xl text-warna-tema"></i>
+                        <h3 class="text-xl font-bold text-gray-900">Pembangunan Sarana</h3>
+                    </div>
+                    <p class="mt-3 text-gray-600 text-sm">
+                        Mendukung pembangunan masjid, asrama santri baru, dan ruang kelas yang lebih memadai untuk menampung santri.
+                    </p>
+                </div>
+
+                <!-- Kebutuhan 2: Beasiswa Yatim/Dhuafa -->
+                <div class="p-6 bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-b-4 border-warna-tema">
+                    <div class="flex items-center space-x-4">
+                        <i class="bi bi-mortarboard text-3xl text-warna-tema"></i>
+                        <h3 class="text-xl font-bold text-gray-900">Dana Beasiswa</h3>
+                    </div>
+                    <p class="mt-3 text-gray-600 text-sm">
+                        Memberikan beasiswa penuh atau parsial kepada santri yatim, piatu, dan dhuafa agar mereka dapat tetap menimba ilmu.
+                    </p>
+                </div>
+
+                <!-- Kebutuhan 3: Operasional Harian -->
+                <div class="p-6 bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-b-4 border-warna-tema">
+                    <div class="flex items-center space-x-4">
+                        <i class="bi bi-cash-stack text-3xl text-warna-tema"></i>
+                        <h3 class="text-xl font-bold text-gray-900">Kebutuhan Operasional</h3>
+                    </div>
+                    <p class="mt-3 text-gray-600 text-sm">
+                        Meliputi biaya listrik, air, bahan makanan harian santri, dan pemeliharaan fasilitas pesantren.
+                    </p>
+                </div>
+
+                 <!-- Kebutuhan 4: Sarana Belajar -->
+                <div class="p-6 bg-white rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-b-4 border-warna-tema">
+                    <div class="flex items-center space-x-4">
+                        <i class="bi bi-lightbulb-fill text-3xl text-warna-tema"></i>
+                        <h3 class="text-xl font-bold text-gray-900">Sarana & Prasarana Belajar</h3>
+                    </div>
+                    <p class="mt-3 text-gray-600 text-sm">
+                        Pembelian kitab, buku pelajaran, peralatan komputer/praktik, dan penunjang kegiatan ekstrakurikuler.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Cara Berdonasi (Detail Bank) -->
+    <section id="cara-donasi" class="py-16 bg-gray-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center mb-12">
+                <h2 class="text-base text-warna-tema font-semibold tracking-wide uppercase">Mudah dan Aman</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Detail Rekening Donasi
+                </p>
+            </div>
+
+            <!-- Card Rekening Bank -->
+            <div class="bank-card rounded-xl shadow-2xl p-6 sm:p-8">
+                <h3 class="text-2xl font-extrabold text-gray-900 border-b pb-3 mb-4 flex items-center">
+                    <i class="bi bi-wallet2 mr-3 text-warna-tema"></i> Rekening Resmi Donasi Ponpes
+                </h3>
+
+                <!-- Atas Nama (Sama untuk semua bank) -->
+                <div class="mb-6 p-4 border border-gray-200 rounded-lg bg-white shadow-md">
+                    <p class="text-sm font-semibold text-gray-500 mb-1">Semua rekening a.n.</p>
+                    <p class="text-xl font-extrabold text-warna-tema">BENDAHARA SLAMET PRASETYO</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    
+                    <!-- Detail Bank 1: BRI -->
+                    <div class="p-5 border border-gray-200 rounded-lg bg-white shadow-lg">
+                        <h4 class="text-xl font-bold mb-3 text-warna-tema">Bank BRI</h4>
+                        <p class="text-sm font-semibold text-gray-500 mb-1">Nomor Rekening</p>
+                        <div class="flex justify-between items-center">
+                            <code class="text-xl font-mono font-extrabold text-gray-800 break-all" id="account-number-bri">
+                                2198-01-008020-50-6
+                            </code>
+                            <button onclick="copyToClipboard('account-number-bri')" class="flex items-center text-warna-tema hover:text-green-700 transition duration-150 ml-2">
+                                <i class="bi bi-clipboard text-lg mr-1"></i> 
+                                Salin
+                            </button>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Donation Confirmation Section -->
-        <section class="donation-confirmation">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 mx-auto">
-                        <h2>Konfirmasi Donasi</h2>
-                        <p class="mb-4">Setelah melakukan donasi, mohon konfirmasi melalui salah satu kontak di bawah ini:</p>
-                        <div class="row">
-                            <div class="col-md-6 mb-4">
-                                <div class="card h-100">
-                                    <div class="card-body">
-                                        <h5 class="card-title">Whatsapp</h5>
-                                        <p class="card-text">
-                                            <a href="https://wa.me/6282326437384" target="_blank" class="text-decoration-none d-block">
-                                                <i class="bi bi-whatsapp fs-3 text-success"></i>
-                                                <br>
-                                                <strong>0823-2643-7384</strong>
-                                            </a>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6 mb-4">
-                                <div class="card h-100">
-                                    <div class="card-body">
-                                        <h5 class="card-title">Telepon/SMS</h5>
-                                        <p class="card-text">
-                                            <a href="tel:+6282326437384" class="text-decoration-none d-block">
-                                                <i class="bi bi-telephone-fill fs-3 text-primary"></i>
-                                                <br>
-                                                <strong>0823-2643-7384</strong>
-                                            </a>
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
+                    <!-- Detail Bank 2: MANDIRI -->
+                    <div class="p-5 border border-gray-200 rounded-lg bg-white shadow-lg">
+                        <h4 class="text-xl font-bold mb-3 text-warna-tema">Bank MANDIRI</h4>
+                        <p class="text-sm font-semibold text-gray-500 mb-1">Nomor Rekening</p>
+                        <div class="flex justify-between items-center">
+                            <code class="text-xl font-mono font-extrabold text-gray-800 break-all" id="account-number-mandiri">
+                                139-00-1573491-0
+                            </code>
+                            <button onclick="copyToClipboard('account-number-mandiri')" class="flex items-center text-warna-tema hover:text-green-700 transition duration-150 ml-2">
+                                <i class="bi bi-clipboard text-lg mr-1"></i> 
+                                Salin
+                            </button>
                         </div>
-                        <p class="mt-4">Kami mengucapkan jazakumullahu khairan katsiran atas donasi yang Anda berikan. Semoga Allah ta'ala membalas dengan kebaikan yang berlipat ganda.</p>
                     </div>
+                    
+                </div>
+                
+                <p class="mt-6 text-sm text-gray-500 italic p-3 bg-green-50 rounded-lg border border-green-200">
+                    <i class="bi bi-info-circle-fill mr-1 text-warna-tema"></i>
+                    Mohon konfirmasikan donasi Anda setelah transfer melalui kontak kami untuk pencatatan yang akurat.
+                </p>
+
+            </div>
+
+            <!-- Bagian Konfirmasi -->
+            <div class="mt-12 text-center p-8 bg-white rounded-xl shadow-2xl border-t-8 border-warna-tema">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">
+                    Konfirmasi Donasi
+                </h3>
+                <p class="text-lg text-gray-600 mb-6">
+                    Hubungi kontak di bawah ini setelah Anda berhasil melakukan transfer.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    
+                    <!-- Tombol WhatsApp -->
+                    <a href="https://wa.me/6282326437384?text=Assalamu'alaikum.%20Saya%20telah%20berdonasi%20untuk%20Ponpes%20Al-Ittiba'.%20Mohon%20dicatat." target="_blank" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-lg shadow-md text-white bg-green-500 hover:bg-green-600 transition duration-150">
+                        <i class="bi bi-whatsapp mr-2 text-xl"></i> 
+                        Konfirmasi via WhatsApp
+                    </a>
+                    
+                    <!-- Tombol Telepon -->
+                    <a href="tel:+6282326437384" class="inline-flex items-center justify-center px-6 py-3 border-2 border-warna-tema text-base font-medium rounded-lg shadow-md text-warna-tema bg-white hover:bg-green-50 transition duration-150">
+                        <i class="bi bi-telephone-fill mr-2 text-xl"></i> 
+                        Hubungi Pengelola (+6282326437384)
+                    </a>
                 </div>
             </div>
-        </section>
-    </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; <span id="currentYear"></span> Ponpes Tahfizhul Qur'an Al Ittiba' Sumpiuh. Website oleh <a target="_blank" href="https://aiprojek01.my.id">AI Projek</a>.</p>
+            <!-- Ucapan Terima Kasih (Dipindahkan dari Footer) -->
+            <div class="mt-8 text-center">
+                 <p class="text-xl font-bold italic text-warna-tema">
+                    Jazaakumullahu Khairan Katsiran (Semoga Allah membalasmu dengan kebaikan yang banyak).
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. Footer (Mengikuti Footer Halaman Index) -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-gray-700 pb-8 mb-8">
+                <!-- Kolom 1: Logo/Nama -->
+                <div>
+                    <h4 class="text-2xl font-extrabold text-warna-tema mb-3">Al-Ittiba'</h4>
+                    <p class="text-gray-400 text-sm">Pondok Pesantren Ahlussunnah Sumpiuh.</p>
+                </div>
+                <!-- Kolom 2: Kontak -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-warna-tema">Hubungi Kami</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><i class="bi bi-whatsapp mr-2"></i> WA: +6282322138665</li>
+                        <li><i class="bi bi-telephone-fill mr-2"></i> Telp: +6282326437384</li>
+                    </ul>
+                </div>
+                <!-- Kolom 3: Lokasi -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-warna-tema">Akses Cepat</h4>
+                    <p class="text-gray-400 text-sm mb-2">
+                        <i class="bi bi-geo-alt-fill mr-2"></i> 
+                        Sumpiuh, Banyumas, Jawa Tengah.
+                    </p>
+                    <a href="https://maps.app.goo.gl/7MJAoieB7GA2RPvV7" target="_blank" class="text-sm font-semibold text-white hover:text-warna-tema transition duration-150">
+                         Lihat Peta Lokasi Ponpes <i class="bi bi-arrow-right-short"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <p class="text-center text-sm text-gray-500">
+                &copy; <span id="current-year"></span> Ponpes Al-Ittiba' Sumpiuh. Website oleh 
+                <a href="https://aiprojek01.my.id" target="_blank" class="hover:text-warna-tema transition duration-150">
+                    AI Projek.
+                </a>
+            </p>
         </div>
     </footer>
 
-    <!-- Bootstrap JS Bundle (Popper included) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Custom Modal Structure -->
+    <div id="custom-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[100] hidden flex items-center justify-center p-4" aria-modal="true" role="dialog">
+        <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-sm transform transition-all duration-300 scale-95 opacity-0">
+            <h4 id="modal-title" class="text-xl font-bold mb-3 text-warna-tema"></h4>
+            <p id="modal-message" class="text-gray-700 mb-4"></p>
+            <button id="modal-close-button" class="w-full py-2 bg-warna-tema text-white rounded-lg hover:bg-green-700 transition duration-150">Tutup</button>
+        </div>
+    </div>
+
+    <!-- JavaScript untuk Copy, Modal, dan Dynamic Year -->
     <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href').substring(1);
-                const targetElement = document.getElementById(targetId);
-                if (targetElement) {
-                    targetElement.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            });
+        // --- Custom Modal Logic (for avoiding alert/confirm) ---
+        const modal = document.getElementById('custom-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const modalCloseButton = document.getElementById('modal-close-button');
+        const modalContent = modal.querySelector('div');
+
+        const showModal = (title, message) => {
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        };
+
+        const hideModal = () => {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        };
+
+        if (modalCloseButton) modalCloseButton.addEventListener('click', hideModal);
+        if (modal) modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                hideModal();
+            }
         });
 
-        // Update current year in footer
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        // New script for auto-collapse navbar
-        document.addEventListener('DOMContentLoaded', () => {
-            const navbarCollapse = document.getElementById('navbarNav');
-            const navbarToggler = document.querySelector('.navbar-toggler');
-            if (navbarCollapse) {
-                const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
-                    toggle: false
-                });
-
-                // Auto collapse when a nav-link is clicked
-                document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
-                    link.addEventListener('click', () => {
-                        if (navbarCollapse.classList.contains('show')) {
-                            bsCollapse.hide();
-                        }
+        // --- Copy to Clipboard Logic ---
+        function copyToClipboard(elementId) {
+            const copyText = document.getElementById(elementId).textContent.trim();
+            
+            // Menggunakan Clipboard API modern (dengan fallback)
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(copyText)
+                    .then(() => {
+                        showModal("Berhasil Disalin!", `Nomor rekening **${copyText}** telah disalin ke clipboard Anda.`);
+                    })
+                    .catch(err => {
+                        console.error('Gagal menyalin menggunakan Clipboard API:', err);
+                        fallbackCopy(copyText);
                     });
-                });
+            } else {
+                // Fallback method
+                fallbackCopy(copyText);
+            }
+        }
 
-                // Auto collapse when clicking outside the navbar
-                document.addEventListener('click', (event) => {
-                    const isClickInsideNavbar = navbarCollapse.contains(event.target);
-                    const isClickOnToggler = navbarToggler.contains(event.target);
+        function fallbackCopy(text) {
+            // Metode lama menggunakan document.execCommand('copy')
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed'; // Untuk memastikan tidak terlihat
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showModal("Berhasil Disalin!", `Nomor rekening **${text}** telah disalin ke clipboard Anda.`);
+            } catch (err) {
+                showModal("Gagal Menyalin", "Browser Anda tidak mendukung penyalinan otomatis. Silakan salin secara manual.");
+                console.error('Fallback copy failed:', err);
+            }
+            document.body.removeChild(textarea);
+        }
 
-                    if (!isClickInsideNavbar && !isClickOnToggler) {
-                        if (navbarCollapse.classList.contains('show')) {
-                            bsCollapse.hide();
-                        }
-                    }
-                });
+        // --- Footer Dynamic Year Logic ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentYearSpan = document.getElementById('current-year');
+            if (currentYearSpan) {
+                currentYearSpan.textContent = new Date().getFullYear();
             }
         });
     </script>
