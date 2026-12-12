@@ -66,8 +66,8 @@ img, video { max-width: 100%; height: auto; }
 [hidden]:where(:not([hidden="until-found"])) { display: none; }
 :root { color-scheme: light; --bg-app: #f4fbfa; --bg-app-accent: #e7f6f3; --bg-sidebar: #0f766e; --bg-sidebar-elevated: #115e59; --bg-surface: rgba(255, 255, 255, .94); --bg-surface-elevated: rgba(255, 255, 255, .98); --bg-panel: #f8fffe; --bg-panel-soft: #eef9f7; --border-subtle: rgba(15, 118, 110, .12); --border-strong: rgba(15, 118, 110, .22); --text-primary: #0f172a; --text-secondary: #334155; --text-muted: #64748b; --text-faint: #7b8798; --accent-primary: #0c5cab; --accent-primary-hover: #0f6dcb; --accent-secondary: #0f766e; --accent-success: #10b981; --accent-warning: #f59e0b; --accent-danger: #ef4444; --focus-ring: rgba(15, 118, 110, .22); --shadow-soft: 0 12px 30px rgba(15, 23, 42, .08); --shadow-panel: 0 18px 40px rgba(15, 23, 42, .1); --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, .9); --radius-panel: 24px; --radius-control: 16px; --radius-pill: 999px; }
 * { border-color: var(--border-subtle); }
-html { min-height: 100%; background-image: radial-gradient(circle at center top, rgba(20, 184, 166, 0.18), transparent 30%), linear-gradient(rgb(248, 255, 254), rgb(244, 251, 250), rgb(238, 248, 245)); background-position-x: initial, initial; background-position-y: initial, initial; background-size: initial, initial; background-repeat: initial, initial; background-attachment: initial, initial; background-origin: initial, initial; background-clip: initial, initial; background-color: var(--bg-app); }
-body { min-height: 100vh; margin: 0px; background: transparent; color: var(--text-primary); font-family: "IBM Plex Sans", "Segoe UI", sans-serif; text-rendering: optimizelegibility; -webkit-font-smoothing: antialiased; }
+html { min-height: 100%; background-image: radial-gradient(circle at center top, rgba(20, 184, 166, 0.18), transparent 30%), linear-gradient(rgb(248, 255, 254), rgb(244, 251, 250), rgb(238, 248, 245)); background-position: 0% 0%, 0% 0%; background-size: auto, auto; background-repeat: repeat, repeat; background-attachment: scroll, scroll; background-origin: padding-box, padding-box; background-clip: border-box, border-box; background-color: var(--bg-app); }
+body { min-height: 100vh; margin: 0px; background: none; color: var(--text-primary); font-family: "IBM Plex Sans", "Segoe UI", sans-serif; text-rendering: optimizelegibility; -webkit-font-smoothing: antialiased; }
 #root { min-height: 100vh; }
 ::selection { background: rgba(15, 118, 110, 0.18); color: var(--text-primary); }
 .\!container { width: 100% !important; }
@@ -110,7 +110,7 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
 .app-button-primary:hover { background: rgb(13, 107, 100); }
 .app-button-secondary { border: 1px solid var(--border-strong); background: rgb(255, 255, 255); color: var(--text-secondary); }
 .app-button-secondary:hover, .app-button-ghost:hover { background: rgb(240, 253, 250); color: var(--text-primary); }
-.app-button-ghost { border: 1px solid transparent; background: transparent; color: var(--text-muted); }
+.app-button-ghost { border: 1px solid transparent; background: none; color: var(--text-muted); }
 .app-button-danger { border: 1px solid rgba(239, 68, 68, 0.3); background: rgb(255, 241, 242); color: rgb(190, 18, 60); }
 .app-button-danger:hover { background: rgb(255, 228, 230); }
 .app-input, .app-select { min-height: 44px; width: 100%; border-radius: var(--radius-control); border: 1px solid var(--border-subtle); background: rgb(255, 255, 255); color: var(--text-primary); padding: 0.75rem 0.875rem; box-shadow: var(--shadow-inset); transition: border-color 0.16s, box-shadow 0.16s, background-color 0.16s; }
@@ -132,7 +132,7 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
   .app-toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
 }
 .app-scrollbar::-webkit-scrollbar { width: 10px; height: 10px; }
-.app-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.app-scrollbar::-webkit-scrollbar-track { background: none; }
 .app-scrollbar::-webkit-scrollbar-thumb { background: padding-box rgba(15, 118, 110, 0.24); border-radius: 999px; border: 2px solid transparent; }
 .app-scrollbar::-webkit-scrollbar-thumb:hover { background: padding-box rgba(15, 118, 110, 0.38); border: 2px solid transparent; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; border-width: 0px; }
@@ -443,7 +443,7 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
 .h-\[92vh\] { height: 92vh; }
 .h-\[95vh\] { height: 95vh; }
 .h-\[calc\(100\%-4rem\)\] { height: calc(100% - 4rem); }
-.h-\[calc\(100dvh-130px\)\] { height: calc(-130px + 100dvh); }
+.h-\[calc\(100dvh-130px\)\] { height: calc(100dvh - 130px); }
 .h-\[calc\(100vh-100px\)\] { height: calc(-100px + 100vh); }
 .h-\[calc\(100vh-140px\)\] { height: calc(-140px + 100vh); }
 .h-\[calc\(100vh-175px\)\] { height: calc(-175px + 100vh); }
@@ -595,6 +595,7 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
 .w-\[0\.3cm\] { width: 0.3cm; }
 .w-\[1\.8cm\] { width: 1.8cm; }
 .w-\[10px\] { width: 10px; }
+.w-\[112px\] { width: 112px; }
 .w-\[140\%\] { width: 140%; }
 .w-\[15\%\] { width: 15%; }
 .w-\[150\%\] { width: 150%; }
@@ -700,6 +701,7 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
 .max-w-\[400px\] { max-width: 400px; }
 .max-w-\[40px\] { max-width: 40px; }
 .max-w-\[440px\] { max-width: 440px; }
+.max-w-\[56\%\] { max-width: 56%; }
 .max-w-\[60\%\] { max-width: 60%; }
 .max-w-\[60px\] { max-width: 60px; }
 .max-w-\[70\%\] { max-width: 70%; }
@@ -1135,7 +1137,7 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
 .border-slate-900\/10 { border-color: rgba(15, 23, 42, 0.1); }
 .border-teal-100 { --tw-border-opacity: 1; border-color: rgb(204 251 241 / var(--tw-border-opacity, 1)); }
 .border-teal-100\/50 { border-color: rgba(204, 251, 241, 0.5); }
-.border-teal-100\/60 { border-color: rgba(204, 251, 241, 0.6); }
+.border-teal-100\/80 { border-color: rgba(204, 251, 241, 0.8); }
 .border-teal-200 { --tw-border-opacity: 1; border-color: rgb(153 246 228 / var(--tw-border-opacity, 1)); }
 .border-teal-200\/40 { border-color: rgba(153, 246, 228, 0.4); }
 .border-teal-200\/50 { border-color: rgba(153, 246, 228, 0.5); }
@@ -1420,6 +1422,7 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
 .bg-red-500 { --tw-bg-opacity: 1; background-color: rgb(239 68 68 / var(--tw-bg-opacity, 1)); }
 .bg-red-600 { --tw-bg-opacity: 1; background-color: rgb(220 38 38 / var(--tw-bg-opacity, 1)); }
 .bg-red-700 { --tw-bg-opacity: 1; background-color: rgb(185 28 28 / var(--tw-bg-opacity, 1)); }
+.bg-red-950\/10 { background-color: rgba(69, 10, 10, 0.1); }
 .bg-rose-100 { --tw-bg-opacity: 1; background-color: rgb(255 228 230 / var(--tw-bg-opacity, 1)); }
 .bg-rose-100\/90 { background-color: rgba(255, 228, 230, 0.9); }
 .bg-rose-100\/95 { background-color: rgba(255, 228, 230, 0.95); }
@@ -1840,9 +1843,9 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
 .text-\[10px\] { font-size: 10px; }
 .text-\[11px\] { font-size: 11px; }
 .text-\[12pt\] { font-size: 12pt; }
-.text-\[3\.6pt\] { font-size: 3.6pt; }
 .text-\[3\.8pt\] { font-size: 3.8pt; }
 .text-\[4\.2pt\] { font-size: 4.2pt; }
+.text-\[4\.3pt\] { font-size: 4.3pt; }
 .text-\[4\.5pt\] { font-size: 4.5pt; }
 .text-\[4\.8pt\] { font-size: 4.8pt; }
 .text-\[4pt\] { font-size: 4pt; }
@@ -2086,7 +2089,6 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
 .text-teal-500 { --tw-text-opacity: 1; color: rgb(20 184 166 / var(--tw-text-opacity, 1)); }
 .text-teal-600 { --tw-text-opacity: 1; color: rgb(13 148 136 / var(--tw-text-opacity, 1)); }
 .text-teal-600\/40 { color: rgba(13, 148, 136, 0.4); }
-.text-teal-600\/70 { color: rgba(13, 148, 136, 0.7); }
 .text-teal-600\/80 { color: rgba(13, 148, 136, 0.8); }
 .text-teal-700 { --tw-text-opacity: 1; color: rgb(15 118 110 / var(--tw-text-opacity, 1)); }
 .text-teal-700\/80 { color: rgba(15, 118, 110, 0.8); }
@@ -2100,8 +2102,8 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
 .text-violet-100 { --tw-text-opacity: 1; color: rgb(237 233 254 / var(--tw-text-opacity, 1)); }
 .text-violet-600 { --tw-text-opacity: 1; color: rgb(124 58 237 / var(--tw-text-opacity, 1)); }
 .text-white { --tw-text-opacity: 1; color: rgb(255 255 255 / var(--tw-text-opacity, 1)); }
-.text-white\/50 { color: rgba(255, 255, 255, 0.5); }
 .text-white\/70 { color: rgba(255, 255, 255, 0.7); }
+.text-white\/75 { color: rgba(255, 255, 255, 0.75); }
 .text-white\/80 { color: rgba(255, 255, 255, 0.8); }
 .text-white\/90 { color: rgba(255, 255, 255, 0.9); }
 .text-yellow-200 { --tw-text-opacity: 1; color: rgb(254 240 138 / var(--tw-text-opacity, 1)); }
@@ -2177,7 +2179,7 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
 .shadow-teal-500\/20 { --tw-shadow-color: rgb(20 184 166 / .2); --tw-shadow: var(--tw-shadow-colored); }
 .shadow-teal-600\/20 { --tw-shadow-color: rgb(13 148 136 / .2); --tw-shadow: var(--tw-shadow-colored); }
 .shadow-teal-900\/5 { --tw-shadow-color: rgb(19 78 74 / .05); --tw-shadow: var(--tw-shadow-colored); }
-.outline-none { outline: transparent solid 2px; outline-offset: 2px; }
+.outline-none { outline: 2px solid transparent; outline-offset: 2px; }
 .outline { outline-style: solid; }
 .ring-1 { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000); }
 .ring-2 { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000); }
@@ -2285,10 +2287,10 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
   html, body { background: rgb(255, 255, 255) !important; color: rgb(0, 0, 0) !important; margin: 0px !important; padding: 0px !important; width: 100% !important; height: auto !important; min-height: 0px !important; filter: none !important; backdrop-filter: none !important; text-rendering: geometricprecision !important; -webkit-font-smoothing: antialiased !important; print-color-adjust: exact !important; }
   .no-print, .app-sidebar, .app-topbar, .app-overlay, header, aside, nav { display: none !important; }
   body.modal-print-open #root, body:has(.print-modal-target) #root, body.modal-print-open > :not(.print-modal-target), body:has(.print-modal-target) > :not(.print-modal-target), body.modal-print-open .app-shell, body:has(.print-modal-target) .app-shell { display: none !important; visibility: hidden !important; height: 0px !important; max-height: 0px !important; overflow: hidden !important; }
-  .print-modal-target, body.modal-print-open .print-modal-target, body:has(.print-modal-target) .print-modal-target { position: static !important; background: transparent !important; padding: 0px !important; margin: 0px !important; width: 100% !important; height: auto !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; display: block !important; }
-  .print-modal-card, body.modal-print-open .print-modal-card, body:has(.print-modal-target) .print-modal-card { box-shadow: none !important; border: none !important; border-radius: 0px !important; width: 100% !important; max-width: 100% !important; height: auto !important; max-height: none !important; overflow: visible !important; margin: 0px !important; padding: 0px !important; display: block !important; background: transparent !important; }
-  .print-modal-scroll-wrapper, body.modal-print-open .print-modal-scroll-wrapper, body:has(.print-modal-target) .print-modal-scroll-wrapper { background: transparent !important; padding: 0px !important; margin: 0px !important; overflow: visible !important; display: block !important; height: auto !important; max-height: none !important; }
-  #psb-dashboard-report-sheet, #psb-announcement-sheet { display: block !important; position: static !important; width: 100% !important; max-width: 100% !important; min-height: 0px !important; margin: 0px !important; padding: 0px !important; box-shadow: none !important; border: none !important; background: rgb(255, 255, 255) !important; overflow: visible !important; }
+  .print-modal-target, body.modal-print-open .print-modal-target, body:has(.print-modal-target) .print-modal-target { position: static !important; background: none !important; padding: 0px !important; margin: 0px !important; width: 100% !important; height: auto !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; display: block !important; }
+  .print-modal-card, body.modal-print-open .print-modal-card, body:has(.print-modal-target) .print-modal-card { box-shadow: none !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; border-radius: 0px !important; width: 100% !important; max-width: 100% !important; height: auto !important; max-height: none !important; overflow: visible !important; margin: 0px !important; padding: 0px !important; display: block !important; background: none !important; }
+  .print-modal-scroll-wrapper, body.modal-print-open .print-modal-scroll-wrapper, body:has(.print-modal-target) .print-modal-scroll-wrapper { background: none !important; padding: 0px !important; margin: 0px !important; overflow: visible !important; display: block !important; height: auto !important; max-height: none !important; }
+  #psb-dashboard-report-sheet, #psb-announcement-sheet { display: block !important; position: static !important; width: 100% !important; max-width: 100% !important; min-height: 0px !important; margin: 0px !important; padding: 0px !important; box-shadow: none !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; background: rgb(255, 255, 255) !important; overflow: visible !important; }
   .psb-announcement-sheet-page { display: flex !important; flex-direction: column !important; justify-content: space-between !important; width: 100% !important; min-height: 297mm !important; box-sizing: border-box !important; padding: 10mm 12mm !important; margin: 0px !important; break-after: page !important; background: rgb(255, 255, 255) !important; }
   .psb-announcement-sheet-page:last-child { break-after: auto !important; }
   .rapor-credit-footer, .rapor-credit-footer *, .report-signature-footer, .report-signature-footer * { color: rgb(102, 102, 102) !important; border-top-color: rgb(191, 191, 191) !important; text-decoration: none !important; }
@@ -2615,7 +2617,7 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
 .focus\:bg-orange-50\/30:focus { background-color: rgba(255, 247, 237, 0.3); }
 .focus\:bg-teal-50\/20:focus { background-color: rgba(240, 253, 250, 0.2); }
 .focus\:bg-white:focus { --tw-bg-opacity: 1; background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1)); }
-.focus\:outline-none:focus { outline: transparent solid 2px; outline-offset: 2px; }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
 .focus\:ring-0:focus { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000); }
 .focus\:ring-1:focus { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000); }
 .focus\:ring-2:focus { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000); }
@@ -2743,7 +2745,7 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
 .peer:checked ~ .peer-checked\:bg-teal-600 { --tw-bg-opacity: 1; background-color: rgb(13 148 136 / var(--tw-bg-opacity, 1)); }
 .peer:checked ~ .peer-checked\:after\:translate-x-full::after { content: var(--tw-content); --tw-translate-x: 100%; transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
 .peer:checked ~ .peer-checked\:after\:border-white::after { content: var(--tw-content); --tw-border-opacity: 1; border-color: rgb(255 255 255 / var(--tw-border-opacity, 1)); }
-.peer:focus ~ .peer-focus\:outline-none { outline: transparent solid 2px; outline-offset: 2px; }
+.peer:focus ~ .peer-focus\:outline-none { outline: 2px solid transparent; outline-offset: 2px; }
 .peer:focus ~ .peer-focus\:ring-4 { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow, 0 0 #0000); }
 .peer:focus ~ .peer-focus\:ring-blue-300 { --tw-ring-opacity: 1; --tw-ring-color: rgb(147 197 253 / var(--tw-ring-opacity, 1)); }
 .peer:focus ~ .peer-focus\:ring-teal-300 { --tw-ring-opacity: 1; --tw-ring-color: rgb(94 234 212 / var(--tw-ring-opacity, 1)); }
@@ -3147,6 +3149,7 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
   .dark\:bg-slate-800\/80 { background-color: rgba(30, 41, 59, 0.8); }
   .dark\:bg-slate-900 { --tw-bg-opacity: 1; background-color: rgb(15 23 42 / var(--tw-bg-opacity, 1)); }
   .dark\:bg-slate-900\/30 { background-color: rgba(15, 23, 42, 0.3); }
+  .dark\:bg-slate-900\/40 { background-color: rgba(15, 23, 42, 0.4); }
   .dark\:bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.6); }
   .dark\:bg-teal-900\/30 { background-color: rgba(19, 78, 74, 0.3); }
   .dark\:bg-teal-900\/40 { background-color: rgba(19, 78, 74, 0.4); }
@@ -5394,7 +5397,7 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
                     <div class="text-[#D4AF37] font-semibold italic text-lg border-b border-gray-200 pb-4 inline-block px-10">Penerimaan Santri Baru</div>
                     <p class="text-xs text-gray-500 mt-2 font-sans tracking-widest uppercase">Tahun Ajaran 2027/2028</p>
                 </div>
-            <div id="psb-e2ee-crypto-warning" style="display:none;" class="no-print mb-5 bg-amber-50 border border-amber-300 text-amber-900 rounded-lg p-3.5 text-xs flex items-start gap-2.5"><i class="bi bi-shield-exclamation text-amber-600 text-lg shrink-0"></i><div><p class="font-bold">Fitur Enkripsi E2EE Tidak Didukung di Konteks Ini</p><p class="mt-0.5 leading-relaxed">Browser memblokir enkripsi Web Crypto karena halaman tidak dibuka melalui koneksi aman (<strong>HTTPS</strong>) atau file lokal penuh. Pendaftaran Cloud/Hybrid akan gagal kecuali dibuka lewat tautan HTTPS resmi.</p></div></div><form id="psbForm" onsubmit="event.preventDefault();"><div class="mb-6 break-inside-avoid"><label class="block font-bold mb-1 text-gray-700 print:text-black text-[#1B4D3E] font-serif">Jenjang Pendidikan</label><div class="font-bold text-lg p-2 bg-gray-50 border-b border-gray-300 print:border-none print:bg-transparent print:p-0 print:text-black bg-transparent border-b-2 border-gray-300">Tadribut Duat / Tarbiyatun Nisa'</div><input type="hidden" name="jenjangId" value="4" /></div><div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"><label for="psb_hp_field">Website</label><input id="psb_hp_field" type="text" name="_hp" value="" tabindex="-1" autocomplete="off" /></div><section class="mb-8 break-inside-avoid"><h3 class="bg-[#1B4D3E] text-[#D4AF37] px-6 py-2 font-bold uppercase text-sm mb-6 inline-block rounded-r-full break-after-avoid print:bg-gray-100 print:text-black print:border print:border-black print:shadow-none font-serif tracking-widest shadow-sm">Identitas Calon Santri</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-6 px-2">
+            <div id="psb-e2ee-crypto-warning" style="display:none;" class="no-print mb-5 bg-amber-50 border border-amber-300 text-amber-900 rounded-lg p-3.5 text-xs flex items-start gap-2.5"><i class="bi bi-shield-exclamation text-amber-600 text-lg shrink-0"></i><div><p class="font-bold">Koneksi Aman (HTTPS) Diperlukan</p><p class="mt-0.5 leading-relaxed">Fitur keamanan pengiriman data (E2EE) tidak aktif karena halaman tidak dibuka melalui tautan <strong>HTTPS</strong> resmi. Silakan buka ulang melalui tautan formulir resmi panitia.</p></div></div><form id="psbForm" onsubmit="event.preventDefault();"><div class="mb-6 break-inside-avoid"><label class="block font-bold mb-1 text-gray-700 print:text-black text-[#1B4D3E] font-serif">Jenjang Pendidikan</label><div class="font-bold text-lg p-2 bg-gray-50 border-b border-gray-300 print:border-none print:bg-transparent print:p-0 print:text-black bg-transparent border-b-2 border-gray-300">Tadribut Duat / Tarbiyatun Nisa'</div><input type="hidden" name="jenjangId" value="4" /></div><div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"><label for="psb_hp_field">Website</label><input id="psb_hp_field" type="text" name="_hp" value="" tabindex="-1" autocomplete="off" /></div><section class="mb-8 break-inside-avoid"><h3 class="bg-[#1B4D3E] text-[#D4AF37] px-6 py-2 font-bold uppercase text-sm mb-6 inline-block rounded-r-full break-after-avoid print:bg-gray-100 print:text-black print:border print:border-black print:shadow-none font-serif tracking-widest shadow-sm">Identitas Calon Santri</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-6 px-2">
                 <div class="mb-5 break-inside-avoid">
                     <label class="block text-[#1B4D3E] text-sm font-bold mb-0.5 print:text-black font-serif">Nama Lengkap (Sesuai Ijazah/Akta) <span class="text-red-500">*</span></label>
                     <p class="text-[11px] text-gray-500 mb-1.5 italic font-normal print:text-gray-600 print:text-[10px] leading-snug">Isi nama lengkap calon santri sesuai ijazah terakhir / akta kelahiran resmi</p>
@@ -5787,7 +5790,7 @@ body { min-height: 100vh; margin: 0px; background: transparent; color: var(--tex
                         <div class="hidden print:block p-2 border border-dashed border-gray-400 rounded text-xs text-black mt-1">
                             [ &nbsp;&nbsp; ] Lampirkan Berkas Fisik / Dokumen: <strong>Bukti Bayar Pendaftaran</strong>
                         </div>
-                    </div><div class="no-print mt-4 mb-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 flex items-start gap-2"><i class="bi bi-info-circle-fill text-amber-600 shrink-0 mt-0.5"></i><div><strong>Catatan Privasi Berkas Lampiran:</strong> Berkas lampiran (KK, akta, ijazah, foto) diunggah langsung dalam format asli (tanpa enkripsi E2EE) ke penyimpanan internal panitia agar dapat diverifikasi dan dipratinjau.</div></div><div class="mt-8 no-print space-y-3"><button type="button" id="submit-btn" onclick="submitForm()" class="w-full flex justify-center items-center gap-2 bg-[#1B4D3E] hover:bg-[#14392e] text-[#fbf9f4] font-serif tracking-wider shadow-md text-white font-bold py-3 rounded-lg transition shadow-md"><i class="bi bi-cloud-check-fill text-xl"></i> Kirim Data (Cloud + WA)</button><p class="text-xs text-center text-gray-500 mt-2">Data otomatis tersimpan di Cloud & terkonfirmasi ke WhatsApp Admin.</p></div><div class="mt-8 pt-4 border-t border-gray-300 text-center text-xs text-gray-600"><div>Tahun Ajaran 2027/2028</div><div class="mt-1">dibuat dengan aplikasi eSantri Web by AI Projek | aiprojek01.my.id</div></div></form></div></div></div><script>
+                    </div><div class="no-print mt-4 mb-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 flex items-start gap-2"><i class="bi bi-info-circle-fill text-amber-600 shrink-0 mt-0.5"></i><div>Berkas lampiran (KK, akta, ijazah, foto) dikirim ke penyimpanan panitia agar dapat diperiksa.</div></div><div class="mt-8 no-print space-y-3"><button type="button" id="submit-btn" onclick="submitForm()" class="w-full flex justify-center items-center gap-2 bg-[#1B4D3E] hover:bg-[#14392e] text-[#fbf9f4] font-serif tracking-wider shadow-md text-white font-bold py-3 rounded-lg transition shadow-md"><i class="bi bi-send-fill text-xl"></i> Kirim Formulir</button><p class="text-xs text-center text-gray-500 mt-2">Data otomatis tersimpan & terkonfirmasi ke WhatsApp Admin.</p></div><div class="mt-8 pt-4 border-t border-gray-300 text-center text-xs text-gray-600"><div>Tahun Ajaran 2027/2028</div><div class="mt-1">dibuat dengan aplikasi eSantri Web by AI Projek | aiprojek01.my.id</div></div></form></div></div></div><script>
 function insertMd(elemId, before, after) {
     after = after || '';
     var el = document.getElementById(elemId);
@@ -5855,18 +5858,30 @@ window.sanitizePhoneInput = function(val) {
                          <h4 id="hybridStatusTitle" class="text-base font-bold text-gray-800">Sedang Memproses Pendaftaran...</h4>
                          <p id="hybridStatusDesc" class="text-xs text-gray-500 mt-1">Mohon tunggu, jangan menutup halaman ini.</p>
                      </div>
-                     <div id="hybridDoneContent" class="hidden text-center py-2">
-                         <div class="w-14 h-14 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-3xl mx-auto mb-3">
-                             <i class="bi bi-check-circle-fill"></i>
+                     <div id="hybridDoneContent" class="hidden text-left py-2">
+                         <div class="text-center">
+                             <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-2xl mx-auto mb-2">
+                                 <i class="bi bi-check-circle-fill"></i>
+                             </div>
+                             <h4 class="text-base font-bold text-gray-800">Data Siap Dikonfirmasi ke WhatsApp Admin</h4>
+                             <p id="hybridDoneDesc" class="text-xs text-gray-600 mt-1 leading-relaxed"></p>
                          </div>
-                         <h4 class="text-base font-bold text-gray-800">Pendaftaran Berhasil Diproses!</h4>
-                         <p id="hybridDoneDesc" class="text-xs text-gray-600 mt-2 leading-relaxed">
-                             Data dan berkas telah diproses ke Cloud server. Chat WhatsApp Admin telah dibuka dengan kode konfirmasi pendaftaran.
-                         </p>
-                         <div class="bg-amber-50 border border-amber-200 text-amber-900 text-xs p-3 rounded-xl mt-3 text-left">
-                             <strong>Pengingat Penting:</strong> Pastikan Anda telah menekan tombol <strong>KIRIM</strong> di WhatsApp agar Admin langsung menerima konfirmasi Anda.
+                         <div class="bg-amber-50 border border-amber-200 text-amber-900 text-xs p-2.5 rounded-xl mt-3 leading-relaxed">
+                             <strong>Petunjuk:</strong> Salin pesan terlebih dahulu jika browser memblokir pembukaan otomatis, lalu klik <strong>Kirim Pesan</strong> untuk membuka WhatsApp Admin dan tekan <strong>Kirim</strong> (atau tempel pesan jika kolom WA kosong).
                          </div>
-                         <button type="button" onclick="finishHybridSubmit()" class="w-full mt-4 bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 rounded-xl text-sm transition shadow-md">
+                         <div class="mt-2.5">
+                             <label class="block font-bold text-gray-700 text-[11px] mb-1">Pesan Konfirmasi Pendaftaran:</label>
+                             <textarea id="hybridWaMessage" rows="3" readonly class="w-full bg-gray-50 border border-gray-300 rounded-lg p-2 font-mono text-[11px] text-gray-800 select-all outline-none"></textarea>
+                         </div>
+                         <div class="grid grid-cols-2 gap-2 mt-3">
+                             <button type="button" id="hybridCopyBtn" onclick="copyHybridWaMessage()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 text-xs transition">
+                                 <i class="bi bi-clipboard-fill"></i> Salin Pesan
+                             </button>
+                             <button type="button" onclick="openHybridWaManual()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 text-xs transition shadow-sm">
+                                 <i class="bi bi-whatsapp"></i> Kirim Pesan
+                             </button>
+                         </div>
+                         <button type="button" onclick="finishHybridSubmit()" class="w-full mt-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2 rounded-xl text-xs transition">
                              Selesai &amp; Tutup
                          </button>
                      </div>
@@ -6356,19 +6371,22 @@ async function proceedHybridSubmit(){
 
         if(doneDesc){
             doneDesc.textContent=cloudSuccess
-                ? "Data dan berkas berhasil disimpan ke server Cloud. Chat WhatsApp Admin telah dibuka dengan kode konfirmasi pendaftaran."
-                : "Upload Cloud mengalami kendala ("+(cloudErrMsg||"cek koneksi")+"), namun data lengkap telah disiapkan melalui pesan WhatsApp agar tetap diterima Admin.";
+                ? "Data berhasil disimpan ke sistem. Silakan salin pesan & kirim konfirmasi ke WhatsApp Admin."
+                : "Upload mengalami kendala ("+(cloudErrMsg||"cek koneksi")+"), namun pesan konfirmasi lengkap telah disiapkan untuk dikirim ke WhatsApp Admin.";
         }
 
         let displayNama=(typeof window.__esantriEncryptHybrid==='function') ? '[TERENKRIPSI E2EE]' : textOnlyData.namaLengkap;
         let displayWali=(typeof window.__esantriEncryptHybrid==='function') ? '[TERENKRIPSI E2EE]' : (textOnlyData.namaWali||textOnlyData.namaAyah||'-');
-        let message="Assalamu'alaikum Admin,\nSaya sudah mengisi formulir pendaftaran santri baru.\n\n*Data Santri*\nNama: "+displayNama+"\nJenjang: "+"Tadribut Duat / Tarbiyatun Nisa'"+"\nWali: "+displayWali+"\nStatus Upload: "+(cloudSuccess?"✅ Sukses ke Server":"⚠️ Gagal/Pending ("+(cloudErrMsg||"cek server")+")")+"\n\n*KODE BACKUP DATA (JANGAN DIHAPUS):*\nPSB_BACKUP_START\n"+encodedBackup+"\nPSB_BACKUP_END\n\n_Jika server error, Admin dapat menyalin pesan ini ke menu 'Impor WA'._";
+        let message="Assalamu'alaikum Admin,\nSaya sudah mengisi formulir pendaftaran santri baru.\n\n*Data Santri*\nNama: "+displayNama+"\nJenjang: "+"Tadribut Duat / Tarbiyatun Nisa'"+"\nWali: "+displayWali+"\nStatus Upload: "+(cloudSuccess?"✅ Sukses ke Server":"⚠️ Gagal/Pending ("+(cloudErrMsg||"cek server")+")")+"\n\n*KODE BACKUP DATA (JANGAN DIHAPUS):*\nPSB_BACKUP_START\n"+encodedBackup+"\nPSB_BACKUP_END\n\n_Jika server error, Admin dapat menyalin pesan ini ke menu 'Impor WA'._\n\n--------------------------------------------------\ndi kirim dari eSantri Web by AI Projek | aiprojek01.my.id";
+
+        window.__generatedHybridWaMessage = message;
+        const hta = document.getElementById('hybridWaMessage');
+        if(hta) hta.value = message;
 
         setTimeout(()=>{
-            window.open('https://wa.me/6281225879494?text='+encodeURIComponent(message),'_blank');
             progBox.classList.add('hidden');
             doneBox.classList.remove('hidden');
-        },700);
+        },400);
 
     }catch(error){
         console.error('Error!',error);
@@ -6378,6 +6396,30 @@ async function proceedHybridSubmit(){
             alert("Terjadi kesalahan: "+(error.message||"Pastikan koneksi internet stabil dan ukuran file tidak melebihi 5MB."));
         }
     }
+}
+function copyHybridWaMessage(){
+    const ta = document.getElementById('hybridWaMessage');
+    const btn = document.getElementById('hybridCopyBtn');
+    if(!ta) return;
+    ta.select();
+    ta.setSelectionRange(0, 99999);
+    try {
+        navigator.clipboard.writeText(ta.value).then(()=>{
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="bi bi-check2-all text-emerald-300"></i> Tersalin!';
+            setTimeout(()=>{ btn.innerHTML = orig; }, 3000);
+        }).catch(()=>{
+            document.execCommand('copy');
+            alert('Pesan berhasil disalin!');
+        });
+    } catch(e) {
+        document.execCommand('copy');
+        alert('Pesan berhasil disalin!');
+    }
+}
+function openHybridWaManual(){
+    const message = window.__generatedHybridWaMessage || document.getElementById('hybridWaMessage')?.value || '';
+    window.open('https://wa.me/6281225879494?text='+encodeURIComponent(message),'_blank');
 }
 function finishHybridSubmit(){
     closeHybridModal();
